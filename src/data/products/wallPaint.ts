@@ -9,8 +9,20 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-noi-that-min',
     name: 'Sơn nội thất mịn',
     categoryId: 'son-noi-that',
+    brands: [
+      'bach-tuyet',
+      'kova',
+      'mykolor',
+      'dulux',
+      'jotun',
+      'nippon',
+      'spec',
+      'expo',
+      'toa',
+      'joton',
+    ],
     icon: 'home',
-    accent: '#f4a261',
+
     short: 'Bề mặt mịn lì, lên màu chuẩn, phù hợp phòng khách – phòng ngủ.',
     description:
       'Dòng sơn nội thất phổ thông cho độ phủ tốt, màu sắc đều và mịn. Phù hợp nhà ở, căn hộ, văn phòng cần thi công nhanh, tiết kiệm chi phí.',
@@ -30,8 +42,20 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-noi-that-lau-chui',
     name: 'Sơn nội thất bóng mờ lau chùi',
     categoryId: 'son-noi-that',
+    brands: [
+      'bach-tuyet',
+      'kova',
+      'mykolor',
+      'dulux',
+      'jotun',
+      'nippon',
+      'spec',
+      'expo',
+      'toa',
+      'joton',
+    ],
     icon: 'home',
-    accent: '#e9c46a',
+
     short: 'Lớp màng sơn bóng mờ, chùi rửa dễ dàng, chống bám bẩn.',
     description:
       'Dòng sơn cao cấp với màng sơn bền chắc, chịu được lau chùi nhiều lần – lý tưởng cho nhà có trẻ nhỏ, phòng bếp, hành lang.',
@@ -49,8 +73,20 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-ngoai-that-ben-mau',
     name: 'Sơn ngoại thất bền màu',
     categoryId: 'son-ngoai-that',
+    brands: [
+      'bach-tuyet',
+      'kova',
+      'mykolor',
+      'dulux',
+      'jotun',
+      'nippon',
+      'spec',
+      'expo',
+      'toa',
+      'joton',
+    ],
     icon: 'building',
-    accent: '#e76f51',
+
     short: 'Chịu nắng mưa khắc nghiệt, giữ màu tươi mới nhiều năm.',
     description:
       'Sơn ngoại thất gốc acrylic cho khả năng chống tia UV, chống phai màu và chống kiềm hóa, bảo vệ mặt tiền công trình trước thời tiết nhiệt đới.',
@@ -70,8 +106,20 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-ngoai-that-bong',
     name: 'Sơn ngoại thất bóng chống rêu mốc',
     categoryId: 'son-ngoai-that',
+    brands: [
+      'bach-tuyet',
+      'kova',
+      'mykolor',
+      'dulux',
+      'jotun',
+      'nippon',
+      'spec',
+      'expo',
+      'toa',
+      'joton',
+    ],
     icon: 'building',
-    accent: '#2a9d8f',
+
     short: 'Bóng cao cấp, chống bám bẩn, kháng rêu mốc và tự làm sạch.',
     description:
       'Công nghệ chống bám bẩn giúp nước mưa cuốn trôi bụi, giữ mặt tiền sáng đẹp. Lớp phủ bóng sang trọng cho công trình cao cấp.',
@@ -89,8 +137,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-lot-kiem-noi-that',
     name: 'Sơn lót kháng kiềm nội thất',
     categoryId: 'son-lot',
+    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo', 'toa'],
     icon: 'layers',
-    accent: '#8ecae6',
+
     short: 'Chống kiềm, tăng bám dính, giúp màu sơn phủ lên chuẩn hơn.',
     description:
       'Lớp lót bắt buộc để bề mặt tường mới hoặc tường cũ đạt độ bám tốt nhất, ngăn kiềm từ vữa xi măng làm hỏng màu sơn phủ.',
@@ -108,8 +157,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-lot-kiem-ngoai-that',
     name: 'Sơn lót kháng kiềm ngoại thất',
     categoryId: 'son-lot',
+    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo', 'toa'],
     icon: 'layers',
-    accent: '#4cc9f0',
+
     short: 'Lớp lót chịu thời tiết, bảo vệ nền tường ngoài trời.',
     description:
       'Thẩm thấu sâu, chống kiềm và chống muối khoáng, tạo nền vững chắc cho lớp sơn ngoại thất bên ngoài.',
@@ -126,8 +176,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'chong-tham-mau',
     name: 'Chống thấm màu',
     categoryId: 'chong-tham',
+    brands: ['kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'toa'],
     icon: 'waterproof',
-    accent: '#0077b6',
+
     short: 'Vừa chống thấm vừa trang trí, sơn trực tiếp lên tường ngoài.',
     description:
       'Sơn chống thấm pha màu, tạo màng đàn hồi ngăn nước thấm vào tường, giảm hiện tượng loang ố, bong tróc.',
@@ -141,8 +192,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'chong-tham-tron-xi-mang',
     name: 'Chống thấm trộn xi măng',
     categoryId: 'chong-tham',
+    brands: ['kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'toa'],
     icon: 'waterproof',
-    accent: '#457b9d',
+
     short: 'Chống thấm 2 thành phần cho sàn mái, nhà vệ sinh, bể nước.',
     description:
       'Hợp chất gốc xi măng polymer, trộn sẵn tỉ lệ, thi công bằng cọ hoặc rulo, tạo lớp chống thấm cứng bền trong môi trường ẩm ướt.',
@@ -154,8 +206,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'chong-tham-san-mai',
     name: 'Chống thấm sàn mái gốc PU',
     categoryId: 'chong-tham',
+    brands: ['kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'toa'],
     icon: 'waterproof',
-    accent: '#1d3557',
+
     short: 'Màng PU đàn hồi cao cho sân thượng, mái bê tông.',
     description:
       'Lớp màng liền mạch, co giãn theo nhiệt độ, chống tia UV, bảo vệ lâu dài cho các khu vực chịu mưa nắng trực tiếp.',
@@ -165,10 +218,11 @@ export const wallPaintProducts: ProductSeed[] = [
   },
   {
     id: 'bot-tret-noi-that',
-    name: 'Bột trét nội thất',
+    name: 'Bột trét xi măng trong nhà',
     categoryId: 'bot-tret',
+    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo'],
     icon: 'wall',
-    accent: '#d9d9d9',
+
     short: 'Làm phẳng mịn tường trong nhà, dễ chà nhám.',
     description:
       'Bột trét gốc xi măng trắng, bám dính tốt, độ mịn cao, tạo bề mặt phẳng trước khi lăn sơn lót và sơn phủ.',
@@ -178,10 +232,11 @@ export const wallPaintProducts: ProductSeed[] = [
   },
   {
     id: 'bot-tret-ngoai-that',
-    name: 'Bột trét ngoại thất',
+    name: 'Bột trét xi măng ngoài trời',
     categoryId: 'bot-tret',
+    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo'],
     icon: 'wall',
-    accent: '#bfbfbf',
+
     short: 'Cường độ cao, chịu thời tiết cho tường ngoài trời.',
     description:
       'Công thức tăng cường polymer, chống nứt, chịu ẩm, đảm bảo bề mặt bền vững trước mưa nắng.',
@@ -193,8 +248,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-dau-go-sat',
     name: 'Sơn dầu gỗ & sắt',
     categoryId: 'son-go-sat',
+    brands: ['bach-tuyet', 'kova', 'nippon', 'toa', 'joton'],
     icon: 'metal',
-    accent: '#6d4c41',
+
     short: 'Màng sơn bóng đẹp cho cửa gỗ, cửa sắt, lan can.',
     description:
       'Sơn dầu alkyd bám dính tốt trên gỗ và kim loại, màu sắc phong phú, độ bóng cao, bền thời tiết.',
@@ -207,8 +263,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-chong-ri',
     name: 'Sơn chống rỉ',
     categoryId: 'son-go-sat',
+    brands: ['bach-tuyet', 'kova', 'nippon', 'toa', 'joton'],
     icon: 'metal',
-    accent: '#c1121f',
+
     short: 'Lớp lót chống rỉ, bảo vệ kim loại trước khi sơn phủ.',
     description:
       'Ngăn ngừa oxy hóa trên bề mặt sắt thép, kéo dài tuổi thọ của kết cấu và lớp sơn phủ bên ngoài.',
@@ -221,8 +278,9 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-epoxy-san',
     name: 'Sơn epoxy sàn nhà xưởng',
     categoryId: 'son-san',
+    brands: ['kova', 'jotun', 'nippon'],
     icon: 'floor',
-    accent: '#2a9d8f',
+
     short: 'Chịu mài mòn, chịu tải, dễ vệ sinh cho sàn công nghiệp.',
     description:
       'Hệ sơn epoxy 2 thành phần tạo bề mặt phẳng bóng, kháng hóa chất nhẹ, chống bụi – phù hợp nhà xưởng, bãi xe, kho.',

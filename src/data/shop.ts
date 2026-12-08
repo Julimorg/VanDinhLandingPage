@@ -3,48 +3,44 @@ import type { Feature, Step } from '@/interface/shop';
 export const features: Feature[] = [
   {
     icon: 'stock',
-    title: 'Đa dạng mặt hàng',
+    title: 'Nhiều hãng, đủ dòng',
     description:
-      'Từ sơn nhà, vật tư xây dựng đến nguyên liệu vẽ heo đất – gom đủ một chỗ, thợ khỏi chạy nhiều nơi.',
+      'Bạch Tuyết, Kova, MyKolor, Dulux, Jotun, Nippon… – so sánh và chọn hãng phù hợp ngân sách ngay tại một địa chỉ.',
   },
   {
     icon: 'quality',
     title: 'Hàng chính hãng',
-    description:
-      'Nhập từ nhà sản xuất uy tín, rõ nguồn gốc, đúng chủng loại – chất lượng ổn định từng lô.',
+    description: 'Nhập từ nhà sản xuất và nhà phân phối uy tín, rõ nguồn gốc, đúng chủng loại.',
   },
   {
     icon: 'price',
     title: 'Giá sỉ – lẻ hợp lý',
-    description: 'Chiết khấu hấp dẫn cho thợ, xưởng vẽ heo đất, nhà thầu mua số lượng lớn.',
+    description: 'Chiết khấu cho thợ, nhà thầu và khách mua số lượng lớn.',
   },
   {
     icon: 'color',
-    title: 'Pha màu theo yêu cầu',
-    description: 'Pha đúng mã màu khách chọn, hỗ trợ phối màu nhũ – Kamai – kim tuyến cho heo đất.',
+    title: 'Pha màu theo bảng màu',
+    description: 'Pha đúng mã màu theo bảng màu của hãng, đồng nhất giữa các lần mua.',
   },
   {
     icon: 'advice',
-    title: 'Tư vấn tận tâm',
-    description: 'Chọn đúng loại sơn, đúng quy trình thi công, tính định mức để tiết kiệm chi phí.',
+    title: 'Tư vấn định mức',
+    description: 'Chọn đúng dòng sơn, đúng quy trình, tính số lượng vừa đủ để tiết kiệm chi phí.',
   },
   {
     icon: 'delivery',
-    title: 'Giao hàng nhanh',
-    description: 'Giao tận công trình, tận xưởng trong khu vực – đảm bảo tiến độ thi công.',
+    title: 'Giao hàng tận công trình',
+    description: 'Giao nhanh trong khu vực, đảm bảo tiến độ thi công.',
   },
 ];
 
 export const orderSteps: Step[] = [
   { title: 'Liên hệ tư vấn', description: 'Gọi điện, nhắn Zalo hoặc ghé cửa hàng để nói nhu cầu.' },
-  {
-    title: 'Chọn sản phẩm & màu',
-    description: 'Được tư vấn loại sơn, định mức và chọn màu phù hợp.',
-  },
+  { title: 'Chọn hãng & màu', description: 'Được tư vấn hãng sơn, định mức và chọn màu phù hợp.' },
   { title: 'Báo giá nhanh', description: 'Nhận báo giá rõ ràng, minh bạch theo số lượng.' },
   {
     title: 'Giao hàng tận nơi',
-    description: 'Hàng được đóng gói cẩn thận và giao đến công trình, xưởng.',
+    description: 'Hàng được đóng gói cẩn thận và giao đến công trình.',
   },
 ];
 
@@ -56,7 +52,23 @@ export const commitments = [
 ];
 
 export const storyParagraphs = [
-  'Cửa hàng của chúng tôi bắt đầu từ một tiệm sơn nhỏ phục vụ bà con trong khu dân cư. Càng ngày, nhu cầu của khách càng đa dạng: từ chủ nhà cần sơn tường, thợ xây cần vật tư, cho đến các xưởng vẽ heo đất cần màu nhũ, kim tuyến và bóng phủ.',
-  'Hôm nay, chúng tôi là nhà phân phối nhiều dòng sơn và vật tư, tập trung vào hai nhóm hàng chính: sơn nhà – công trình và nguyên liệu cho nghề vẽ heo đất. Mỗi mặt hàng đều được chọn lọc kỹ để thợ yên tâm về chất lượng.',
-  'Chúng tôi tin rằng một lon sơn tốt không chỉ làm đẹp ngôi nhà mà còn giúp người thợ làm nghề thuận lợi và có thu nhập tốt hơn.',
+  'Vạn Dinh bắt đầu từ một tiệm sơn nhỏ phục vụ bà con trong khu dân cư. Nhu cầu của khách ngày một đa dạng: chủ nhà cần sơn tường, thợ cần vật tư công trình, và các xưởng vẽ heo đất cần nguyên liệu chuyên dụng.',
+  'Hôm nay, Vạn Dinh là đại lý phân phối sơn nước của nhiều hãng phổ biến tại Việt Nam, cùng bột trét, dụng cụ sơn và vật tư công trình. Song song đó, cửa hàng có mảng riêng cho vật tư vẽ heo đất.',
+  'Chúng tôi tin một lon sơn tốt không chỉ làm đẹp ngôi nhà mà còn giúp người thợ thi công thuận lợi và yên tâm về chất lượng.',
+];
+
+export const piggySteps: Step[] = [
+  { title: 'Làm nền', description: 'Phủ màu Kamai hoặc nhũ làm lớp nền đồng đều cho thân heo.' },
+  {
+    title: 'Vẽ chi tiết',
+    description: 'Dùng cọ nét vẽ mắt, mặt, hoa văn; pha loãng bằng xăng nhật khi cần.',
+  },
+  {
+    title: 'Điểm kim tuyến',
+    description: 'Quét keo tìm rồi rắc kim tuyến để tạo hiệu ứng lấp lánh.',
+  },
+  {
+    title: 'Phủ bóng',
+    description: 'Hoàn thiện bằng bóng PU hoặc bóng NC để bảo vệ và tăng độ bóng.',
+  },
 ];

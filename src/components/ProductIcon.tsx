@@ -1,4 +1,5 @@
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import BackHandIcon from '@mui/icons-material/BackHand';
 import BrushIcon from '@mui/icons-material/Brush';
 import BusinessIcon from '@mui/icons-material/Business';
 import ConstructionIcon from '@mui/icons-material/Construction';
@@ -23,6 +24,7 @@ import type { IconKey } from '@/interface/product';
 
 const map: Record<IconKey, ComponentType<SvgIconProps>> = {
   paint: FormatPaintIcon,
+  gloves: BackHandIcon,
   home: HomeIcon,
   building: BusinessIcon,
   layers: LayersIcon,

@@ -19,8 +19,8 @@ export default function VisitUs() {
       <div className="grid gap-6 md:grid-cols-3">
         {items.map((it, i) => (
           <Reveal key={it.label} delay={i * 120}>
-            <div className="border-ink/10 h-full rounded-3xl border p-7 text-center transition hover:shadow-xl">
-              <div className="bg-brand-600 mx-auto flex h-14 w-14 items-center justify-center rounded-full text-white">
+            <div className="border-line h-full rounded-3xl border p-7 text-center transition hover:shadow-xl">
+              <div className="bg-brand-600 text-onbrand mx-auto flex h-14 w-14 items-center justify-center rounded-full">
                 {it.icon}
               </div>
               <h3 className="mt-4 font-bold">{it.label}</h3>

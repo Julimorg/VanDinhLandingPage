@@ -2,28 +2,27 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import CallIcon from '@mui/icons-material/Call';
 import Button from '@mui/material/Button';
 import { animate, stagger } from 'animejs';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 import { CONTACT } from '@/config/site';
 import { ROUTES } from '@/constant/routes';
+import { brands } from '@/data/brands';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 
-import HeroScene from './HeroScene/HeroScene';
-import { PIG_COLORS } from './HeroScene/piggyScene';
+import PaintCanScene from './HeroScene/PaintCanScene';
 
 export default function HeroSection() {
   const copy = useRef<HTMLDivElement>(null);
-  const [color, setColor] = useState(PIG_COLORS[0]);
 
   useEffect(() => {
-    if (!copy.current || prefersReducedMotion()) {
-      copy.current
-        ?.querySelectorAll<HTMLElement>('[data-hero]')
-        .forEach((el) => (el.style.opacity = '1'));
+    const els = copy.current?.querySelectorAll<HTMLElement>('[data-hero]');
+    if (!els) return;
+    if (prefersReducedMotion()) {
+      els.forEach((el) => (el.style.opacity = '1'));
       return;
     }
-    const a = animate(copy.current.querySelectorAll('[data-hero]'), {
+    const a = animate(els, {
       opacity: [0, 1],
       translateY: [40, 0],
       delay: stagger(130, { start: 200 }),
@@ -36,32 +35,34 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="from-cream to-brand-50 relative min-h-svh overflow-hidden bg-linear-to-br via-white pt-28 md:pt-32">
-      <div className="paint-blob bg-gold absolute -top-24 -left-24 h-96 w-96 rounded-full" />
-      <div className="paint-blob bg-brand-500 absolute right-0 bottom-0 h-96 w-96 rounded-full" />
-      <div className="dots-bg absolute inset-0" />
-
+    <section className="bg-paper relative min-h-svh overflow-hidden pt-28 md:pt-32">
+      <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       <div className="container-x relative grid items-center gap-6 lg:grid-cols-2">
         <div ref={copy} className="order-2 pb-16 text-center lg:order-1 lg:pb-0 lg:text-left">
           <span
             data-hero
-            className="text-brand-600 inline-block rounded-full bg-white px-4 py-1.5 text-xs font-bold tracking-widest uppercase opacity-0 shadow"
+            className="border-ink/20 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase opacity-0"
           >
-            🎨 Nhà phân phối sơn & vật tư
+            <span className="bg-ink h-1.5 w-1.5 rounded-full" /> Đại lý sơn nước chính hãng
           </span>
           <h1
             data-hero
-            className="font-display mt-5 text-4xl leading-[1.1] font-extrabold opacity-0 sm:text-5xl xl:text-7xl"
+            className="mt-5 text-4xl leading-[1.05] font-black tracking-tight opacity-0 sm:text-5xl xl:text-7xl"
           >
-            Sơn đẹp cho <span className="text-gradient">ngôi nhà</span>,<br />
-            màu rực cho <span className="text-gradient">chú heo đất</span>
+            Sơn nước
+            <br />
+            <span className="text-ink/35">đủ hãng, đủ dòng.</span>
           </h1>
           <p
             data-hero
-            className="text-ink/70 mx-auto mt-6 max-w-xl text-base opacity-0 md:text-lg lg:mx-0"
+            className="text-ink/65 mx-auto mt-6 max-w-xl text-base opacity-0 md:text-lg lg:mx-0"
           >
-            Sơn nội – ngoại thất, chống thấm, vật tư xây dựng và trọn bộ nguyên liệu vẽ heo đất:
-            nhũ, Kamai, kim tuyến, bóng PU, bóng NC, xăng nhật, xăng NC…
+            {brands
+              .slice(0, 3)
+              .map((b) => b.name)
+              .join(', ')}{' '}
+            và nhiều hãng khác – cùng bột trét xi măng, rulo lăn sơn dầu, cọ, bao tay và vật tư công
+            trình cho thợ và nhà thầu.
           </p>
           <div
             data-hero
@@ -79,32 +80,16 @@ export default function HeroSection() {
             <Button
               size="large"
               variant="outlined"
+              color="primary"
               href={`tel:${CONTACT.phoneRaw}`}
               startIcon={<CallIcon />}
             >
               {CONTACT.phone}
             </Button>
           </div>
-          <div
-            data-hero
-            className="mt-8 flex items-center justify-center gap-3 opacity-0 lg:justify-start"
-          >
-            <span className="text-ink/60 text-sm font-semibold">Chọn màu heo:</span>
-            {PIG_COLORS.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-label={`Màu ${c}`}
-                onClick={() => setColor(c)}
-                className={`h-7 w-7 rounded-full border-2 transition-transform hover:scale-125 ${color === c ? 'border-ink scale-125' : 'border-white'}`}
-                style={{ background: c, boxShadow: '0 2px 8px rgb(0 0 0 / .25)' }}
-              />
-            ))}
-          </div>
         </div>
-
-        <div className="order-1 h-[320px] sm:h-[420px] lg:order-2 lg:h-[640px]">
-          <HeroScene color={color} className="h-full w-full" />
+        <div className="order-1 h-[300px] sm:h-[420px] lg:order-2 lg:h-[640px]">
+          <PaintCanScene className="h-full w-full" />
         </div>
       </div>
     </section>

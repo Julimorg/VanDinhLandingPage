@@ -25,7 +25,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-export const PIG_COLORS = ['#f72585', '#fcbf49', '#4cc9f0', '#7b2cbf', '#2a9d8f', '#d62828'];
+export const PIG_COLORS = ['#111111', '#f2f2f2', '#9ca3af', '#c9a227', '#525252'];
 
 export interface PiggyScene {
   setColor: (hex: string) => void;
@@ -58,7 +58,7 @@ export function createPiggyScene(host: HTMLElement, reducedMotion: boolean): Pig
   const key = new DirectionalLight(0xffffff, 2.2);
   key.position.set(4, 5, 5);
   scene.add(key);
-  const rim = new DirectionalLight(0xfcbf49, 1.4);
+  const rim = new DirectionalLight(0xffffff, 1.4);
   rim.position.set(-5, 2, -4);
   scene.add(rim);
 
@@ -71,7 +71,7 @@ export function createPiggyScene(host: HTMLElement, reducedMotion: boolean): Pig
     clearcoatRoughness: 0.08,
   });
   const darkMat = new MeshStandardMaterial({ color: '#1b1b2f', roughness: 0.4 });
-  const goldMat = new MeshStandardMaterial({ color: '#fcbf49', metalness: 1, roughness: 0.25 });
+  const goldMat = new MeshStandardMaterial({ color: '#c9a227', metalness: 1, roughness: 0.25 });
 
   const pig = new Group();
   const body = new Mesh(new SphereGeometry(1, 64, 64), bodyMat);
@@ -116,9 +116,7 @@ export function createPiggyScene(host: HTMLElement, reducedMotion: boolean): Pig
   scene.add(pig);
 
   // ---------- Floating paint particles ----------
-  const palette = ['#d62828', '#f77f00', '#fcbf49', '#4cc9f0', '#7b2cbf', '#f72585', '#2a9d8f'].map(
-    (c) => new Color(c),
-  );
+  const palette = ['#ffffff', '#d4d4d4', '#a3a3a3', '#c9a227', '#737373'].map((c) => new Color(c));
   const particles = new InstancedMesh(
     new IcosahedronGeometry(0.11, 1),
     new MeshBasicMaterial(),

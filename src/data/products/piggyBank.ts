@@ -6,7 +6,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Nhũ vàng',
     categoryId: 'mau-nhu',
     icon: 'sparkle',
-    accent: '#d4af37',
+
     short: 'Ánh vàng kim sang trọng, lên màu sáng rực.',
     description:
       'Nhũ vàng cho lớp phủ ánh kim lấp lánh, dùng điểm nhấn hoặc phủ toàn thân heo đất, tượng gốm.',
@@ -22,7 +22,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Nhũ bạc',
     categoryId: 'mau-nhu',
     icon: 'sparkle',
-    accent: '#c0c0c0',
+
     short: 'Ánh bạc sáng, hợp phong cách hiện đại.',
     description: 'Nhũ bạc trong sáng, phủ đều mịn, phối cực đẹp cùng các màu Kamai.',
     features: ['Phủ mịn, sáng bóng', 'Dễ phối màu'],
@@ -35,7 +35,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Nhũ đồng',
     categoryId: 'mau-nhu',
     icon: 'sparkle',
-    accent: '#b87333',
+
     short: 'Tông đồng cổ điển, ấm áp.',
     description: 'Nhũ đồng cho tông màu cổ điển, hợp heo đất phong cách vintage và đồ trang trí.',
     features: ['Tông ấm', 'Ánh kim sâu'],
@@ -48,7 +48,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Màu Kamai bảng màu cơ bản',
     categoryId: 'kamai',
     icon: 'palette',
-    accent: '#e63946',
+
     short: 'Bộ màu Kamai đậm, phủ đều, lên màu chuẩn.',
     description:
       'Bảng màu Kamai cơ bản: đỏ, vàng, xanh dương, xanh lá, cam, tím, hồng, trắng, đen – dễ pha trộn ra màu mới.',
@@ -74,7 +74,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Màu Kamai tông pastel',
     categoryId: 'kamai',
     icon: 'palette',
-    accent: '#ffafcc',
+
     short: 'Gam pastel nhẹ nhàng, dễ thương.',
     description: 'Nhóm màu Kamai pastel dành cho heo đất phong cách dễ thương, quà tặng trẻ em.',
     features: ['Màu dịu mắt', 'Phủ đều, ít vệt'],
@@ -87,7 +87,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Kim tuyến mịn',
     categoryId: 'kim-tuyen',
     icon: 'glitter',
-    accent: '#f72585',
+
     short: 'Hạt kim tuyến mịn, lấp lánh đều.',
     description: 'Kim tuyến hạt mịn trộn bóng hoặc rắc phủ, tạo hiệu ứng lấp lánh tinh tế.',
     features: ['Hạt mịn, đều', 'Nhiều màu'],
@@ -101,7 +101,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Kim tuyến hạt lớn',
     categoryId: 'kim-tuyen',
     icon: 'glitter',
-    accent: '#7209b7',
+
     short: 'Hạt to nổi bật, hiệu ứng rực rỡ.',
     description: 'Kim tuyến hạt lớn tạo bề mặt lấp lánh mạnh, ấn tượng cho heo đất trưng bày.',
     features: ['Hạt lớn, nổi bật', 'Ánh sáng mạnh'],
@@ -114,7 +114,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Xăng nhật',
     categoryId: 'dung-moi',
     icon: 'solvent',
-    accent: '#fcbf49',
+
     short: 'Dung môi pha màu, rửa cọ chuyên dụng.',
     description:
       'Xăng nhật dùng pha loãng màu dầu, vệ sinh dụng cụ vẽ. Bay hơi nhanh, ít cặn. Bảo quản nơi thoáng mát, tránh lửa.',
@@ -128,7 +128,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Xăng NC',
     categoryId: 'dung-moi',
     icon: 'solvent',
-    accent: '#f4a261',
+
     short: 'Dung môi NC pha bóng NC, sơn NC.',
     description:
       'Xăng NC (thinner) chuyên dùng pha loãng bóng NC và các loại sơn gốc nitrocellulose, giúp màng sơn phẳng mịn.',
@@ -141,7 +141,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Bóng PU',
     categoryId: 'bong-phu',
     icon: 'gloss',
-    accent: '#ff9f1c',
+
     short: 'Bóng PU 2 thành phần, bền, bóng sâu, chống trầy.',
     description:
       'Lớp bóng phủ PU tạo độ bóng sâu như thủy tinh, chống trầy, chống ố vàng, bảo vệ lớp màu bên dưới.',
@@ -156,7 +156,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Bóng NC',
     categoryId: 'bong-phu',
     icon: 'gloss',
-    accent: '#ffbf69',
+
     short: 'Bóng NC khô nhanh, dễ thi công.',
     description:
       'Bóng NC một thành phần, khô rất nhanh, dễ phun và quét, phù hợp sản xuất số lượng lớn.',
@@ -169,7 +169,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Keo tìm',
     categoryId: 'keo-ket-dinh',
     icon: 'glue',
-    accent: '#9d4edd',
+
     short: 'Keo kết dính dùng cho khâu hoàn thiện heo đất.',
     description:
       'Keo chuyên dụng cho thợ vẽ heo đất, dùng để dán, rắc kim tuyến, gắn chi tiết trang trí.',
@@ -182,7 +182,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Bộ cọ vẽ heo đất',
     categoryId: 'dung-cu-ve',
     icon: 'brush',
-    accent: '#ef476f',
+
     short: 'Cọ lông mềm đủ cỡ: cọ nền, cọ chi tiết, cọ tô viền.',
     description:
       'Bộ cọ chuyên vẽ heo đất, gốm: đầu cọ mềm, giữ màu tốt, đủ cỡ từ cọ phủ nền đến cọ vẽ nét nhỏ.',
@@ -196,7 +196,7 @@ export const piggyBankProducts: ProductSeed[] = [
     name: 'Bút & cọ nét chi tiết',
     categoryId: 'dung-cu-ve',
     icon: 'brush',
-    accent: '#06d6a0',
+
     short: 'Vẽ mắt, mi, hoa văn nhỏ chuẩn xác.',
     description: 'Bút vẽ và cọ nét siêu nhỏ cho chi tiết khuôn mặt, hoa văn tinh xảo trên heo đất.',
     features: ['Đầu cọ nhỏ nét', 'Dễ điều khiển'],

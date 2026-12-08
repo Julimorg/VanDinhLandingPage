@@ -1,16 +1,29 @@
 @import 'tailwindcss';
+@import '@fontsource/roboto/300.css';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/700.css';
+@import '@fontsource/roboto/900.css';
 
+/*
+ * Monochrome design tokens.
+ * Light edition (sơn nước) uses :root values, dark edition (heo đất) overrides them in .edition-dark.
+ */
 @theme {
-  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --color-brand-50: #fff1f1;
-  --color-brand-100: #ffdede;
-  --color-brand-500: #e63946;
-  --color-brand-600: #d62828;
-  --color-brand-700: #b01e1e;
-  --color-ink: #14213d;
-  --color-gold: #fcbf49;
-  --color-cream: #fff8f0;
+  --font-sans: 'Roboto', system-ui, sans-serif;
+  --font-display: 'Roboto', system-ui, sans-serif;
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-cream: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-night: #0a0a0a;
+  --color-onbrand: #ffffff;
+  --color-brand-50: #f5f5f5;
+  --color-brand-100: #e5e5e5;
+  --color-brand-500: #404040;
+  --color-brand-600: #0a0a0a;
+  --color-brand-700: #000000;
+  --color-gold: #a3a3a3;
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee 40s linear infinite;
   @keyframes float {
@@ -32,20 +45,33 @@
   }
 }
 
+.edition-dark {
+  --color-ink: #fafafa;
+  --color-paper: #0a0a0a;
+  --color-cream: #141414;
+  --color-line: #262626;
+  --color-night: #000000;
+  --color-onbrand: #0a0a0a;
+  --color-brand-50: #171717;
+  --color-brand-100: #262626;
+  --color-brand-500: #d4d4d4;
+  --color-brand-600: #fafafa;
+  --color-brand-700: #ffffff;
+  --color-gold: #c9a227;
+}
+
 html {
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
   font-family: var(--font-sans);
-  color: var(--color-ink);
-  background: #fff;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: var(--color-brand-600);
-  color: #fff;
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .container-x {
@@ -61,14 +87,19 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #d62828, #f77f00 60%, #fcbf49);
+  background: linear-gradient(90deg, var(--color-ink), #737373);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+.edition-dark .text-gradient {
+  background: linear-gradient(90deg, #fff, #a3a3a3 70%, #c9a227);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 
 .glass {
-  background: rgb(255 255 255 / 0.7);
+  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
   backdrop-filter: blur(14px);
 }
 

@@ -5,6 +5,7 @@ import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 
 import { CONTACT } from '@/config/site';
+import { getBrand } from '@/data/brands';
 import { getCategory, getGroup } from '@/data/groups';
 import type { Product } from '@/interface/product';
 
@@ -17,9 +18,20 @@ export default function ProductInfo({ product }: { product: Product }) {
         <Chip size="small" color="primary" label={group?.name} />
         <Chip size="small" variant="outlined" label={category?.name} />
       </div>
-      <h1 className="font-display mt-4 text-3xl font-bold md:text-5xl">{product.name}</h1>
+      <h1 className="mt-4 text-3xl font-bold md:text-5xl">{product.name}</h1>
       <p className="text-ink/70 mt-4 text-lg">{product.short}</p>
       <p className="text-ink/75 mt-4 leading-relaxed">{product.description}</p>
+
+      {product.brands && (
+        <div className="mt-6">
+          <h3 className="mb-2 font-bold">Hãng sơn có sẵn</h3>
+          <div className="flex flex-wrap gap-2">
+            {product.brands.map((b) => (
+              <Chip key={b} variant="outlined" label={getBrand(b)?.name} />
+            ))}
+          </div>
+        </div>
+      )}
 
       <h3 className="mt-8 mb-3 font-bold">Đặc điểm nổi bật</h3>
       <ul className="space-y-2">

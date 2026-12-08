@@ -22,18 +22,21 @@ export default function SectionHeading({
       className={`mb-10 max-w-2xl md:mb-14 ${align === 'center' ? 'mx-auto text-center' : ''}`}
     >
       {eyebrow && (
-        <span className="bg-brand-100 text-brand-600 mb-3 inline-block rounded-full px-4 py-1 text-xs font-bold tracking-widest uppercase">
-          {eyebrow}
+        <span
+          className={`mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase ${light ? 'text-white/70' : 'text-ink/50'}`}
+        >
+          <span className={`h-px w-8 ${light ? 'bg-white/50' : 'bg-ink/40'}`} /> {eyebrow}
         </span>
       )}
       <h2
-        className={`font-display text-3xl leading-tight font-bold md:text-5xl ${light ? 'text-white' : 'text-ink'}`}
+        className={`text-3xl leading-tight font-black tracking-tight md:text-5xl ${light ? 'text-white' : 'text-ink'}`}
       >
-        {title} {highlight && <span className="text-gradient">{highlight}</span>}
+        {title}{' '}
+        {highlight && <span className={light ? 'text-white/50' : 'text-ink/40'}>{highlight}</span>}
       </h2>
       {description && (
         <p
-          className={`mt-4 text-base leading-relaxed md:text-lg ${light ? 'text-white/80' : 'text-ink/70'}`}
+          className={`mt-4 text-base leading-relaxed md:text-lg ${light ? 'text-white/70' : 'text-ink/60'}`}
         >
           {description}
         </p>

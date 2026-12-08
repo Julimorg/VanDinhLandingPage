@@ -9,7 +9,7 @@ export default function NotFoundPage() {
     <section className="container-x grid min-h-[80vh] place-items-center pt-24 text-center">
       <Seo title="Không tìm thấy trang" />
       <div>
-        <div className="text-gradient font-display text-8xl font-extrabold">404</div>
+        <div className="text-gradient text-8xl font-extrabold">404</div>
         <p className="text-ink/70 mt-2 text-lg">Trang bạn tìm không tồn tại.</p>
         <Button component={Link} to={ROUTES.home} variant="contained" sx={{ mt: 3 }}>
           Về trang chủ

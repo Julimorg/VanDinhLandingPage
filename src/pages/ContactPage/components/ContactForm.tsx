@@ -8,8 +8,10 @@ import { type FormEvent, useState } from 'react';
 
 import { sendContact } from '@/api/contactApi';
 import { groups } from '@/data/groups';
+import { useEdition } from '@/hooks/useEdition';
 
 export default function ContactForm() {
+  const { edition } = useEdition();
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -40,9 +42,9 @@ export default function ContactForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="border-ink/10 space-y-4 rounded-3xl border bg-white p-6 shadow-xl md:p-8"
+      className="border-line bg-paper space-y-4 rounded-3xl border p-6 shadow-xl md:p-8"
     >
-      <h2 className="font-display text-2xl font-bold">Gửi yêu cầu tư vấn</h2>
+      <h2 className="text-2xl font-black">Gửi yêu cầu tư vấn</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField
           name="name"
@@ -59,7 +61,12 @@ export default function ContactForm() {
           required
         />
       </div>
-      <TextField select name="interest" label="Bạn quan tâm" defaultValue="son-nha">
+      <TextField
+        select
+        name="interest"
+        label="Bạn quan tâm"
+        defaultValue={edition === 'piggy' ? 'heo-dat' : 'son-nuoc'}
+      >
         {groups.map((g) => (
           <MenuItem key={g.id} value={g.id}>
             {g.name}

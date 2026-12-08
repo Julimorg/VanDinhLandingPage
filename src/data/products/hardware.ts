@@ -2,11 +2,49 @@ import type { ProductSeed } from '@/interface/product';
 
 export const hardwareProducts: ProductSeed[] = [
   {
+    id: 'rulo-lan-son-dau',
+    name: 'Rulo lăn sơn dầu',
+    categoryId: 'dung-cu-son',
+    icon: 'roller',
+    short: 'Con lăn chuyên sơn dầu, sơn epoxy, không xơ lông, kháng dung môi.',
+    description:
+      'Rulo lăn sơn dầu lông ngắn chịu dung môi, cho bề mặt phẳng mịn khi sơn dầu, sơn epoxy, sơn gỗ và sắt. Kèm cán lăn và cán nối dài.',
+    features: ['Kháng dung môi', 'Không xơ lông', 'Bề mặt sơn phẳng mịn'],
+    uses: ['Sơn dầu, sơn epoxy', 'Sơn cửa, sàn'],
+    packaging: ['Cái', 'Bộ cán + lô'],
+    featured: true,
+  },
+  {
+    id: 'bao-tay-soi',
+    name: 'Bao tay sợi & bao tay len',
+    categoryId: 'do-nghe',
+    icon: 'gloves',
+    short: 'Bao tay bảo hộ lao động cho thợ sơn, thợ xây.',
+    description:
+      'Bao tay sợi, bao tay len phủ cao su chống trơn, bảo vệ tay khi bốc vác vật tư, trát tường, thi công.',
+    features: ['Chống trơn', 'Co giãn, êm tay', 'Giá kinh tế mua sỉ'],
+    uses: ['Thi công xây dựng', 'Bốc xếp vật tư'],
+    packaging: ['Đôi', 'Chục', 'Thùng'],
+    featured: true,
+  },
+  {
+    id: 'bao-tay-cao-su',
+    name: 'Bao tay cao su chống hóa chất',
+    categoryId: 'do-nghe',
+    icon: 'gloves',
+    short: 'Chống dung môi, hóa chất khi pha sơn.',
+    description:
+      'Bao tay cao su dày, kháng dung môi và hóa chất, dùng khi pha chế, thi công sơn dầu và vệ sinh dụng cụ.',
+    features: ['Kháng dung môi', 'Dày, bền'],
+    uses: ['Pha sơn, rửa dụng cụ'],
+    packaging: ['Đôi'],
+  },
+  {
     id: 'co-quet-son',
     name: 'Cọ quét sơn các cỡ',
     categoryId: 'dung-cu-son',
     icon: 'brush',
-    accent: '#f77f00',
+
     short: 'Cọ lông mềm, ít rụng, đủ cỡ từ 1" đến 4".',
     description:
       'Cọ quét sơn lông tổng hợp giữ sơn tốt, đường cọ mịn, ít để lại vệt. Đủ kích cỡ cho thợ sơn tường, cửa và đồ gỗ.',
@@ -20,7 +58,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Rulo lăn sơn',
     categoryId: 'dung-cu-son',
     icon: 'roller',
-    accent: '#fb8500',
+
     short: 'Con lăn bền, thấm sơn đều, nhiều loại lông.',
     description:
       'Rulo lăn sơn tường lông ngắn, lông trung và lông dài cho bề mặt mịn hoặc nhám. Kèm cán lăn, cán nối dài.',
@@ -33,7 +71,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Khay & thùng pha sơn',
     categoryId: 'dung-cu-son',
     icon: 'box',
-    accent: '#ffb703',
+
     short: 'Khay lăn sơn, thùng nhựa pha sơn đủ dung tích.',
     description: 'Dụng cụ đựng và pha sơn tiện lợi, nhựa dày chịu va đập, dễ vệ sinh.',
     features: ['Nhựa dày bền', 'Dễ rửa sạch', 'Nhiều dung tích'],
@@ -45,7 +83,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Băng keo giấy che sơn',
     categoryId: 'vat-tu-phu',
     icon: 'tape',
-    accent: '#e9c46a',
+
     short: 'Dán viền gọn, bóc không để lại keo.',
     description:
       'Băng keo giấy dán che chắn khi sơn, đường viền sắc nét, dễ bóc, không làm hỏng bề mặt.',
@@ -58,7 +96,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Giấy nhám các độ mịn',
     categoryId: 'vat-tu-phu',
     icon: 'sandpaper',
-    accent: '#a98467',
+
     short: 'Giấy nhám từ P80 đến P2000 cho tường, gỗ, sắt.',
     description: 'Giấy nhám chà tường, chà gỗ, chà sắt, chà bóng. Hạt mài bền, ít bị tắc nghẽn.',
     features: ['Hạt mài đều, bền', 'Đủ độ mịn P80 – P2000', 'Dùng khô và ướt'],
@@ -70,7 +108,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Màng PE che phủ',
     categoryId: 'vat-tu-phu',
     icon: 'box',
-    accent: '#90e0ef',
+
     short: 'Màng nilon che đồ đạc, sàn nhà khi thi công.',
     description: 'Màng PE mỏng trong, che phủ nội thất, sàn khỏi bụi và sơn bắn.',
     features: ['Khổ rộng', 'Dai, khó rách'],
@@ -82,7 +120,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Keo silicone trám khe',
     categoryId: 'keo-silicone',
     icon: 'glue',
-    accent: '#adb5bd',
+
     short: 'Chống thấm, trám khe kính, nhôm, vệ sinh.',
     description:
       'Silicone trung tính và acid, bám dính tốt trên kính, nhôm, gạch men, chịu nước và nhiệt.',
@@ -96,7 +134,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Keo dán đa năng',
     categoryId: 'keo-silicone',
     icon: 'glue',
-    accent: '#ffd166',
+
     short: 'Dán gỗ, nhựa, kim loại, đá, gạch.',
     description: 'Keo dán chuyên dụng cho công trình và sửa chữa, độ bám dính cao.',
     features: ['Bám dính mạnh', 'Khô nhanh'],
@@ -108,7 +146,7 @@ export const hardwareProducts: ProductSeed[] = [
     name: 'Bay & dao trét',
     categoryId: 'do-nghe',
     icon: 'tools',
-    accent: '#6c757d',
+
     short: 'Dao trét bột, bay xây, bay inox đủ cỡ.',
     description: 'Dụng cụ trát, trét tường bền bỉ, lưỡi thép không gỉ, cán chắc tay.',
     features: ['Lưỡi inox', 'Cán bọc nhựa'],
@@ -117,10 +155,10 @@ export const hardwareProducts: ProductSeed[] = [
   },
   {
     id: 'gang-tay-khau-trang',
-    name: 'Găng tay & khẩu trang bảo hộ',
+    name: 'Bao tay & khẩu trang bảo hộ',
     categoryId: 'do-nghe',
     icon: 'shield',
-    accent: '#2a9d8f',
+
     short: 'Bảo vệ thợ khi làm việc với sơn, dung môi, bụi.',
     description:
       'Đồ bảo hộ cho thợ sơn, thợ xây: găng tay chống hóa chất, khẩu trang than hoạt tính, kính bảo hộ.',

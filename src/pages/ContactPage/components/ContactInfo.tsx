@@ -27,7 +27,7 @@ export default function ContactInfo() {
       {rows.map((r) => {
         const body = (
           <>
-            <div className="bg-brand-600 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white">
+            <div className="bg-brand-600 text-onbrand flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
               {r.icon}
             </div>
             <div>
@@ -39,7 +39,7 @@ export default function ContactInfo() {
           </>
         );
         const cls =
-          'flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-4 transition hover:shadow-lg';
+          'flex items-center gap-4 rounded-2xl border border-line bg-paper p-4 transition hover:shadow-lg';
         return r.href ? (
           <a
             key={r.label}

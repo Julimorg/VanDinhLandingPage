@@ -22,17 +22,15 @@ export default function ProductGallery({ product }: { product: Product }) {
   }, []);
 
   return (
-    <div
-      className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[2rem] shadow-2xl"
-      style={{ background: `linear-gradient(135deg, ${product.accent}, ${product.accent}88)` }}
-    >
-      <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/20" />
-      <div className="absolute -bottom-20 -left-10 h-60 w-60 rounded-full bg-black/10" />
+    <div className="border-line from-cream to-line relative flex aspect-square items-center justify-center overflow-hidden rounded-[2rem] border bg-linear-to-br">
+      <div className="grid-bg absolute inset-0" />
+      <div className="border-ink/10 absolute -top-16 -right-16 h-64 w-64 rounded-full border" />
+      <div className="border-ink/10 absolute -bottom-20 -left-10 h-60 w-60 rounded-full border" />
       <div ref={icon}>
         <ProductIcon
           name={product.icon}
-          sx={{ fontSize: { xs: 140, md: 200 }, color: '#fff' }}
-          className="drop-shadow-2xl"
+          sx={{ fontSize: { xs: 140, md: 200 } }}
+          className="text-ink"
         />
       </div>
       {product.swatches && (
@@ -40,7 +38,7 @@ export default function ProductGallery({ product }: { product: Product }) {
           {product.swatches.map((c) => (
             <span
               key={c}
-              className="h-8 w-8 rounded-full border-2 border-white shadow-lg"
+              className="border-paper h-8 w-8 rounded-full border-2 shadow-lg"
               style={{ background: c }}
             />
           ))}

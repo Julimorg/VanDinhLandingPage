@@ -15,31 +15,30 @@ export default function FloatingContact() {
         <Fab
           size="small"
           aria-label="Lên đầu trang"
+          color="secondary"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           sx={{
-            bgcolor: '#14213d',
-            color: '#fff',
             transition: '.3s',
             opacity: scrolled ? 1 : 0,
             pointerEvents: scrolled ? 'auto' : 'none',
-            '&:hover': { bgcolor: '#0b1226' },
           }}
         >
           <KeyboardArrowUpIcon />
         </Fab>
       </Tooltip>
       <Tooltip title="Chat Zalo" placement="left">
-        <Fab color="info" aria-label="Zalo" href={CONTACT.zalo} target="_blank" rel="noreferrer">
+        <Fab
+          color="secondary"
+          aria-label="Zalo"
+          href={CONTACT.zalo}
+          target="_blank"
+          rel="noreferrer"
+        >
           <ChatIcon />
         </Fab>
       </Tooltip>
       <Tooltip title={`Gọi ${CONTACT.phone}`} placement="left">
-        <Fab
-          color="primary"
-          aria-label="Gọi điện"
-          href={`tel:${CONTACT.phoneRaw}`}
-          className="animate-pulse"
-        >
+        <Fab color="primary" aria-label="Gọi điện" href={`tel:${CONTACT.phoneRaw}`}>
           <CallIcon />
         </Fab>
       </Tooltip>

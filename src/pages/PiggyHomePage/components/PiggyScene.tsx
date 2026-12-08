@@ -10,7 +10,7 @@ interface Props {
 }
 
 /** Three.js canvas host: a glossy 3D piggy bank orbited by paint droplets. */
-export default function HeroScene({ color, className }: Props) {
+export default function PiggyScene({ color, className }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const scene = useRef<PiggyScene | null>(null);
   const initialColor = useRef(color);

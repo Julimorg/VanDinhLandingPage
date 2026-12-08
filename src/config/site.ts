@@ -4,8 +4,8 @@ import type { ContactInfo } from '@/interface/shop';
  * ⚠️ Cập nhật thông tin thật của cửa hàng tại đây – toàn bộ website sẽ tự đổi theo.
  */
 export const SITE = {
-  name: 'Sơn Văn Đỉnh',
-  slogan: 'Nhà phân phối sơn & vật tư vẽ heo đất',
+  name: 'Vạn Dinh',
+  slogan: 'Nhà phân phối sơn nước & vật tư công trình',
   url: 'https://example.com',
 } as const;
 

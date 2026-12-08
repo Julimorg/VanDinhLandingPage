@@ -11,13 +11,8 @@ export default function BusinessLines() {
         <div className="grid gap-6 lg:grid-cols-3">
           {groups.map((g, i) => (
             <Reveal key={g.id} delay={i * 130}>
-              <div className="h-full rounded-3xl bg-white p-7 shadow-sm">
-                <div
-                  className="flex h-14 w-14 items-center justify-center rounded-2xl text-white"
-                  style={{
-                    background: `linear-gradient(135deg, ${g.gradient[0]}, ${g.gradient[1]})`,
-                  }}
-                >
+              <div className="bg-paper h-full rounded-3xl p-7 shadow-sm">
+                <div className="bg-brand-600 text-onbrand flex h-14 w-14 items-center justify-center rounded-2xl">
                   <ProductIcon name={g.icon} />
                 </div>
                 <h3 className="mt-5 text-xl font-bold">{g.name}</h3>

@@ -4,7 +4,7 @@ import { animate, stagger } from 'animejs';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-import { ROUTES } from '@/constant/routes';
+import { useEdition } from '@/hooks/useEdition';
 
 interface Props {
   title: string;
@@ -15,6 +15,7 @@ interface Props {
 /** Banner used at the top of every inner page. */
 export default function PageHero({ title, description, crumbs = [] }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const { routes } = useEdition();
   useEffect(() => {
     if (!ref.current) return;
     animate(ref.current.children, {
@@ -27,16 +28,15 @@ export default function PageHero({ title, description, crumbs = [] }: Props) {
   }, [title]);
 
   return (
-    <section className="bg-ink relative overflow-hidden pt-32 pb-16 text-white md:pt-40 md:pb-24">
-      <div className="paint-blob bg-brand-600 absolute -top-20 -left-20 h-72 w-72 rounded-full" />
-      <div className="paint-blob bg-gold absolute -right-10 bottom-0 h-72 w-72 rounded-full" />
-      <div className="dots-bg absolute inset-0 opacity-20 invert" />
+    <section className="bg-night relative overflow-hidden pt-32 pb-16 text-white md:pt-40 md:pb-24">
+      <div className="grid-bg absolute inset-0 opacity-60 invert" />
+      <div className="from-night absolute inset-x-0 bottom-0 h-24 bg-linear-to-t to-transparent" />
       <div ref={ref} className="container-x relative">
         <Breadcrumbs
           separator={<NavigateNextIcon fontSize="small" />}
-          sx={{ color: 'rgba(255,255,255,.7)', mb: 2, opacity: 0 }}
+          sx={{ color: 'rgba(255,255,255,.6)', mb: 2, opacity: 0 }}
         >
-          <Link to={ROUTES.home} className="hover:text-white">
+          <Link to={routes.home} className="hover:text-white">
             Trang chủ
           </Link>
           {crumbs.map((c) =>
@@ -51,9 +51,9 @@ export default function PageHero({ title, description, crumbs = [] }: Props) {
             ),
           )}
         </Breadcrumbs>
-        <h1 className="font-display text-4xl font-bold opacity-0 md:text-6xl">{title}</h1>
+        <h1 className="text-4xl font-black tracking-tight opacity-0 md:text-6xl">{title}</h1>
         {description && (
-          <p className="mt-4 max-w-2xl text-base text-white/75 opacity-0 md:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-white/70 opacity-0 md:text-lg">
             {description}
           </p>
         )}

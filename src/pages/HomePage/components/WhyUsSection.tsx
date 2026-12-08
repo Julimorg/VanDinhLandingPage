@@ -31,8 +31,8 @@ export default function WhyUsSection() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((f, i) => (
           <Reveal key={f.title} delay={(i % 3) * 120}>
-            <div className="group border-ink/10 h-full rounded-3xl border bg-white p-7 transition duration-300 hover:border-transparent hover:shadow-2xl">
-              <div className="bg-brand-50 text-brand-600 group-hover:bg-brand-600 mb-5 flex h-16 w-16 items-center justify-center rounded-2xl transition-all duration-300 group-hover:rotate-6 group-hover:text-white">
+            <div className="group border-line bg-paper h-full rounded-3xl border p-7 transition duration-300 hover:border-transparent hover:shadow-2xl">
+              <div className="bg-brand-50 text-ink group-hover:bg-brand-600 group-hover:text-onbrand mb-5 flex h-16 w-16 items-center justify-center rounded-2xl transition-all duration-300 group-hover:rotate-6">
                 {icons[f.icon]}
               </div>
               <h3 className="text-xl font-bold">{f.title}</h3>

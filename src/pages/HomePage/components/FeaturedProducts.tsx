@@ -5,16 +5,16 @@ import { useState } from 'react';
 import ProductCard from '@/components/ProductCard';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
-import { groups } from '@/data/groups';
+import { getGroupsByEdition } from '@/data/groups';
 import { getFeaturedProducts } from '@/data/products';
 import type { GroupId } from '@/interface/product';
 
 export default function FeaturedProducts() {
-  const [group, setGroup] = useState<GroupId>('son-nha');
+  const [group, setGroup] = useState<GroupId>('son-nuoc');
   const list = getFeaturedProducts().filter((p) => p.group === group);
 
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="container-x">
         <SectionHeading eyebrow="Nổi bật" title="Sản phẩm" highlight="được chọn nhiều" />
         <Reveal className="mb-10 flex justify-center">
@@ -32,10 +32,13 @@ export default function FeaturedProducts() {
               maxWidth: '100%',
               '& .MuiTabs-indicator': { display: 'none' },
               '& .MuiTab-root': { borderRadius: 999, minHeight: 44, my: 0.5, fontWeight: 600 },
-              '& .Mui-selected': { bgcolor: 'primary.main', color: '#fff !important' },
+              '& .Mui-selected': {
+                bgcolor: 'primary.main',
+                color: '#fff !important',
+              },
             }}
           >
-            {groups.map((g) => (
+            {getGroupsByEdition('main').map((g) => (
               <Tab key={g.id} value={g.id} label={g.name} />
             ))}
           </Tabs>
