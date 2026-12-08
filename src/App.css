@@ -1,0 +1,9 @@
+/* Page-level helpers that don't belong in Tailwind utilities */
+.dots-bg {
+  background-image: radial-gradient(rgb(20 33 61 / 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.paint-blob {
+  filter: blur(70px);
+  opacity: 0.5;
+}
