@@ -1,67 +1,29 @@
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import SavingsIcon from '@mui/icons-material/Savings';
 import Button from '@mui/material/Button';
-import { animate, stagger } from 'animejs';
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import Reveal from '@/components/Reveal';
 import { ROUTES } from '@/constant/routes';
-import { prefersReducedMotion } from '@/hooks/useReducedMotion';
-
-import PiggyScene from './PiggyScene';
-import { PIG_COLORS } from './piggyScene';
+import { getCategoriesByEdition } from '@/data/groups';
 
 export default function PiggyHero() {
-  const copy = useRef<HTMLDivElement>(null);
-  const [color, setColor] = useState(PIG_COLORS[0]);
-
-  useEffect(() => {
-    const els = copy.current?.querySelectorAll<HTMLElement>('[data-hero]');
-    if (!els) return;
-    if (prefersReducedMotion()) {
-      els.forEach((el) => (el.style.opacity = '1'));
-      return;
-    }
-    const a = animate(els, {
-      opacity: [0, 1],
-      translateX: [-50, 0],
-      delay: stagger(120, { start: 150 }),
-      duration: 1000,
-      ease: 'outExpo',
-    });
-    return () => {
-      a.revert();
-    };
-  }, []);
-
+  const cats = getCategoriesByEdition('piggy');
   return (
-    <section className="relative min-h-svh overflow-hidden pt-24 md:pt-28">
-      <div className="paint-blob absolute top-1/4 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-white" />
-      <div className="dots-bg absolute inset-0" />
-      <div className="container-x relative flex min-h-[calc(100svh-6rem)] flex-col justify-center">
-        <div className="text-ink/[0.04] pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[22vw] leading-none font-black tracking-tighter select-none">
-          HEO ĐẤT
-        </div>
-        <div className="relative z-10 mx-auto h-[340px] w-full max-w-3xl sm:h-[460px] lg:h-[560px]">
-          <PiggyScene color={color} className="h-full w-full" />
-        </div>
-        <div ref={copy} className="relative z-10 mx-auto -mt-4 max-w-2xl pb-12 text-center">
-          <p
-            data-hero
-            className="text-ink/50 text-xs font-bold tracking-[0.3em] uppercase opacity-0"
-          >
-            Vạn Dinh · Phiên bản Heo đất
-          </p>
-          <h1 data-hero className="mt-3 text-4xl font-black tracking-tight opacity-0 md:text-6xl">
+    <section className="from-brand-50 to-paper bg-linear-to-b pt-28 pb-12 md:pt-36 md:pb-20">
+      <div className="container-x grid items-center gap-10 md:grid-cols-2">
+        <Reveal variant="left">
+          <span className="bg-brand-100 text-brand-700 rounded-full px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+            Phiên bản Heo đất
+          </span>
+          <h1 className="mt-5 text-4xl leading-tight font-bold md:text-5xl">
             Vật tư cho thợ vẽ heo đất
           </h1>
-          <p data-hero className="text-ink/65 mt-4 opacity-0 md:text-lg">
+          <p className="text-ink/70 mt-4 max-w-lg md:text-lg">
             Nhũ, Kamai, kim tuyến, xăng nhật, xăng NC, bóng PU, bóng NC, keo tìm và dụng cụ vẽ – đủ
-            bộ một chỗ.
+            bộ tại một địa chỉ, giá tốt cho xưởng và thợ vẽ.
           </p>
-          <div
-            data-hero
-            className="mt-7 flex flex-wrap items-center justify-center gap-4 opacity-0"
-          >
+          <div className="mt-7 flex flex-wrap gap-3">
             <Button
               component={Link}
               to={ROUTES.piggyProducts}
@@ -71,20 +33,28 @@ export default function PiggyHero() {
             >
               Xem vật tư
             </Button>
-            <div className="flex items-center gap-2">
-              {PIG_COLORS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-label={`Màu ${c}`}
-                  onClick={() => setColor(c)}
-                  className={`h-7 w-7 rounded-full border-2 transition-transform hover:scale-125 ${color === c ? 'border-ink scale-125' : 'border-ink/30'}`}
-                  style={{ background: c }}
-                />
-              ))}
-            </div>
+            <Button component={Link} to={ROUTES.piggyContact} size="large" variant="outlined">
+              Liên hệ báo giá
+            </Button>
           </div>
-        </div>
+        </Reveal>
+        <Reveal variant="right" className="hidden md:block">
+          <div className="bg-brand-100 relative mx-auto flex aspect-square max-w-sm items-center justify-center rounded-full">
+            <SavingsIcon sx={{ fontSize: 200 }} className="animate-float text-brand-600" />
+            <div className="border-brand-500/40 absolute inset-4 rounded-full border-2 border-dashed" />
+          </div>
+        </Reveal>
+      </div>
+      <div className="container-x mt-10 flex flex-wrap justify-center gap-2">
+        {cats.map((c) => (
+          <Link
+            key={c.id}
+            to={`${ROUTES.piggyProducts}?category=${c.id}`}
+            className="border-line bg-paper hover:border-brand-600 hover:text-brand-600 rounded-full border px-4 py-2 text-sm font-medium transition"
+          >
+            {c.name}
+          </Link>
+        ))}
       </div>
     </section>
   );

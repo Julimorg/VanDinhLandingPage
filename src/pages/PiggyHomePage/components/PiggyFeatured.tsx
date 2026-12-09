@@ -1,25 +1,31 @@
+import Button from '@mui/material/Button';
+import { Link } from 'react-router-dom';
+
 import ProductCard from '@/components/ProductCard';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
+import { ROUTES } from '@/constant/routes';
 import { getFeaturedProducts } from '@/data/products';
 
-/** Horizontal scroll-snap carousel (different layout from the paint edition's grid). */
 export default function PiggyFeatured() {
   const list = getFeaturedProducts().filter((p) => p.group === 'heo-dat');
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="bg-cream py-14 md:py-20">
       <div className="container-x">
-        <SectionHeading eyebrow="Bán chạy" title="Vật tư" highlight="thợ hay dùng" />
-      </div>
-      <Reveal>
-        <div className="flex snap-x snap-mandatory [scrollbar-width:thin] gap-5 overflow-x-auto px-4 pb-6 md:px-[max(2rem,calc((100vw-1200px)/2+2rem))]">
-          {list.map((p) => (
-            <div key={p.id} className="w-72 shrink-0 snap-start sm:w-80">
+        <SectionHeading title="Sản phẩm" highlight="bán chạy" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {list.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 4) * 80}>
               <ProductCard product={p} />
-            </div>
+            </Reveal>
           ))}
         </div>
-      </Reveal>
+        <div className="mt-10 text-center">
+          <Button component={Link} to={ROUTES.piggyProducts} variant="outlined" size="large">
+            Xem tất cả vật tư
+          </Button>
+        </div>
+      </div>
     </section>
   );
 }

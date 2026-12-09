@@ -7,7 +7,7 @@
 
 /*
  * Monochrome design tokens.
- * Light edition (sơn nước) uses :root values, dark edition (heo đất) overrides them in .edition-dark.
+ * Light edition (sơn nước) uses :root values, piggy edition (heo đất) overrides them in .edition-piggy.
  */
 @theme {
   --font-sans: 'Roboto', system-ui, sans-serif;
@@ -45,19 +45,19 @@
   }
 }
 
-.edition-dark {
-  --color-ink: #fafafa;
-  --color-paper: #0a0a0a;
-  --color-cream: #141414;
-  --color-line: #262626;
-  --color-night: #000000;
-  --color-onbrand: #0a0a0a;
-  --color-brand-50: #171717;
-  --color-brand-100: #262626;
-  --color-brand-500: #d4d4d4;
-  --color-brand-600: #fafafa;
-  --color-brand-700: #ffffff;
-  --color-gold: #c9a227;
+.edition-piggy {
+  --color-ink: #2d1f17;
+  --color-paper: #fffdfa;
+  --color-cream: #fbf1e6;
+  --color-line: #ecdcc8;
+  --color-night: #2d1f17;
+  --color-onbrand: #ffffff;
+  --color-brand-50: #fff4ea;
+  --color-brand-100: #fde3cc;
+  --color-brand-500: #d9622b;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+  --color-gold: #d4a017;
 }
 
 html {
@@ -91,11 +91,6 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-.edition-dark .text-gradient {
-  background: linear-gradient(90deg, #fff, #a3a3a3 70%, #c9a227);
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 .glass {

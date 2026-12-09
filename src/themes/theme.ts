@@ -25,12 +25,12 @@ export const lightTheme = createTheme({
   },
 });
 
-export const darkTheme = createTheme({
+export const piggyTheme = createTheme({
   ...base,
   palette: {
-    mode: 'dark',
-    primary: { main: '#fafafa', contrastText: '#0a0a0a' },
-    secondary: { main: '#a3a3a3' },
-    background: { default: '#0a0a0a', paper: '#141414' },
+    mode: 'light',
+    primary: { main: '#c2410c', dark: '#9a3412', contrastText: '#fff' },
+    secondary: { main: '#2d1f17' },
+    background: { default: '#fffdfa', paper: '#fffdfa' },
   },
 });

@@ -4,7 +4,6 @@ import Seo from '@/seo/Seo';
 import PiggyCategories from './components/PiggyCategories';
 import PiggyFeatured from './components/PiggyFeatured';
 import PiggyHero from './components/PiggyHero';
-import PiggyPalette from './components/PiggyPalette';
 import PiggyWorkflow from './components/PiggyWorkflow';
 
 export default function PiggyHomePage() {
@@ -17,7 +16,6 @@ export default function PiggyHomePage() {
       <PiggyHero />
       <PiggyCategories />
       <PiggyFeatured />
-      <PiggyPalette />
       <PiggyWorkflow />
       <CTASection />
     </>
