@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { NAV_ITEMS, ROUTES } from '@/constant/routes';
 import { useEdition } from '@/hooks/useEdition';
@@ -20,9 +20,11 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export default function Header() {
   const scrolled = useScrolled();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const { edition, routes } = useEdition();
   const items = NAV_ITEMS[edition];
+  const solid = scrolled || pathname !== routes.home;
   const switchTo = edition === 'main' ? ROUTES.piggyHome : ROUTES.home;
   const switchLabel = edition === 'main' ? 'Xem phiên bản Heo đất' : 'Xem phiên bản Sơn nước';
   const switchShort = edition === 'main' ? 'Heo đất' : 'Sơn nước';
@@ -31,7 +33,7 @@ export default function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled ? 'glass border-line border-b py-2' : 'bg-transparent py-4'
+          solid ? 'glass border-line border-b py-2' : 'bg-transparent py-4'
         }`}
       >
         <div className="container-x flex items-center justify-between gap-3">

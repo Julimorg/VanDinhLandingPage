@@ -4,6 +4,7 @@ export const ROUTES = {
   home: '/',
   products: '/san-pham',
   productDetail: (id = ':id') => `/san-pham/${id}`,
+  colors: '/bang-mau',
   about: '/gioi-thieu',
   contact: '/lien-he',
   piggyHome: '/heo-dat',
@@ -31,6 +32,7 @@ export const NAV_ITEMS: Record<EditionId, { label: string; to: string }[]> = {
   main: [
     { label: 'Trang chủ', to: ROUTES.home },
     { label: 'Sản phẩm', to: ROUTES.products },
+    { label: 'Bảng màu', to: ROUTES.colors },
     { label: 'Giới thiệu', to: ROUTES.about },
     { label: 'Liên hệ', to: ROUTES.contact },
   ],

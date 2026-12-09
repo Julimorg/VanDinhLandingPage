@@ -10,6 +10,7 @@ const HomePage = lazy(() => import('@/pages/HomePage/HomePage'));
 const PiggyHomePage = lazy(() => import('@/pages/PiggyHomePage/PiggyHomePage'));
 const ProductPage = lazy(() => import('@/pages/ProductPage/ProductPage'));
 const ProductDetailPage = lazy(() => import('@/pages/ProductDetailPage/ProductDetailPage'));
+const ColorPage = lazy(() => import('@/pages/ColorPage/ColorPage'));
 const AboutUsPage = lazy(() => import('@/pages/AboutUsPage/AboutUsPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage/ContactPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage/NotFoundPage'));
@@ -29,6 +30,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path={ROUTES.products} element={<ProductPage />} />
           <Route path={ROUTES.productDetail()} element={<ProductDetailPage />} />
+          <Route path={ROUTES.colors} element={<ColorPage />} />
           <Route path={ROUTES.about} element={<AboutUsPage />} />
           <Route path={ROUTES.contact} element={<ContactPage />} />
         </Route>

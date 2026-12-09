@@ -71,3 +71,23 @@ export interface Brand {
   /** Short descriptor shown under the wordmark */
   tagline: string;
 }
+
+export interface PaintColor {
+  code: string;
+  name: string;
+  hex: string;
+}
+
+export interface ColorCollection {
+  id: string;
+  name: string;
+  description: string;
+  load: () => Promise<PaintColor[]>;
+}
+
+export interface ColorBrand {
+  id: string;
+  name: string;
+  source?: { label: string; url: string };
+  collections: ColorCollection[];
+}
