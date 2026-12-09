@@ -40,7 +40,7 @@ export default function ProductCard({ product }: { product: Product }) {
               .slice(0, 4)
               .map((b) => getBrand(b)?.name)
               .join(' · ')}
-            {product.brands.length > 4 && ` +${product.brands.length - 4}`}
+            {product.brands.length > 4 && ` +${product.brands.length - 4} hãng`}
           </p>
         )}
         {product.swatches && (
@@ -54,7 +54,11 @@ export default function ProductCard({ product }: { product: Product }) {
             ))}
           </div>
         )}
-        <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold">
+        <p className="mt-3 text-sm font-semibold">
+          <span className="text-ink/50 text-xs font-normal">Giá tham khảo: </span>
+          {product.price ?? 'Liên hệ'}
+        </p>
+        <span className="mt-auto flex items-center gap-1 pt-3 text-sm font-semibold">
           Xem chi tiết{' '}
           <ArrowOutwardIcon
             sx={{ fontSize: 16 }}

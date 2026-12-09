@@ -7,7 +7,7 @@ export const groups: Group[] = [
     name: 'Sơn nước',
     tagline: 'Nhiều hãng, đủ dòng',
     description:
-      'Sơn nước nội – ngoại thất, sơn lót, chống thấm, bột trét xi măng và sơn đặc chủng từ các hãng phổ biến: Bạch Tuyết, Kova, MyKolor, Dulux, Jotun, Nippon...',
+      'Sơn nước nội – ngoại thất, sơn lót, chống thấm, bột trét xi măng và sơn đặc chủng từ các hãng phổ biến: Dulux, Jotun, MyKolor, Nippon, Bạch Tuyết, Kova...',
     icon: 'paint',
   },
   {

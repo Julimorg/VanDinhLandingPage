@@ -49,7 +49,7 @@ export default function ProductPage() {
         description={
           isPiggy
             ? 'Nhũ, Kamai, kim tuyến, bóng PU, bóng NC, xăng nhật, xăng NC, keo tìm và dụng cụ vẽ heo đất.'
-            : 'Sơn nước Bạch Tuyết, Kova, MyKolor và nhiều hãng khác, bột trét, lăn sơn, cọ, bao tay và vật tư công trình.'
+            : 'Sơn nước Dulux, Jotun, MyKolor và nhiều hãng khác, bột trét, lăn sơn, cọ, bao tay và vật tư công trình.'
         }
       />
       <PageHero

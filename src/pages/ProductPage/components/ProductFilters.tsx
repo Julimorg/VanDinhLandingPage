@@ -5,7 +5,7 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
 
-import { brands } from '@/data/brands';
+import { brands, isPopular, sortByPopularity } from '@/data/brands';
 import { getCategoriesByGroup, getGroupsByEdition } from '@/data/groups';
 import { useEdition } from '@/hooks/useEdition';
 
@@ -91,7 +91,9 @@ export default function ProductFilters({
       </div>
       {showBrands && (
         <div className="border-line border-t pt-4">
-          <p className="text-ink/50 mb-2 text-xs font-bold tracking-widest uppercase">Hãng sơn</p>
+          <p className="text-ink/50 mb-2 text-xs font-bold tracking-widest uppercase">
+            Hãng sơn & bột trét (★ = được ưa chuộng)
+          </p>
           <div className="flex flex-wrap gap-2">
             <Chip
               variant="outlined"
@@ -99,11 +101,11 @@ export default function ProductFilters({
               color={brand === 'all' ? 'primary' : 'default'}
               onClick={() => onBrand('all')}
             />
-            {brands.map((b) => (
+            {sortByPopularity(brands, 'paint').map((b) => (
               <Chip
                 key={b.id}
                 variant={brand === b.id ? 'filled' : 'outlined'}
-                label={b.name}
+                label={isPopular(b, 'paint') || isPopular(b, 'putty') ? `★ ${b.name}` : b.name}
                 color={brand === b.id ? 'primary' : 'default'}
                 onClick={() => onBrand(b.id)}
               />

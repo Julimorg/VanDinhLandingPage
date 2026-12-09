@@ -4,7 +4,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 
-import { CONTACT } from '@/config/site';
+import { CONTACT, PRICE_NOTE } from '@/config/site';
 import { getBrand } from '@/data/brands';
 import { getCategory, getGroup } from '@/data/groups';
 import type { Product } from '@/interface/product';
@@ -62,7 +62,9 @@ export default function ProductInfo({ product }: { product: Product }) {
       </div>
 
       <div className="bg-cream mt-10 rounded-3xl p-5">
-        <p className="font-semibold">Giá & số lượng: vui lòng liên hệ để nhận báo giá tốt nhất.</p>
+        <p className="text-ink/60 text-sm">Giá tham khảo</p>
+        <p className="text-2xl font-black">{product.price ?? 'Liên hệ báo giá'}</p>
+        <p className="text-ink/55 mt-1 text-xs">{PRICE_NOTE}</p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <Button
             variant="contained"

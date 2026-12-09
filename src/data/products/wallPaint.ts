@@ -1,5 +1,16 @@
 import type { ProductSeed } from '@/interface/product';
 
+import { getBrandsByKind } from '../brands';
+
+/** Hãng sơn nước đang bán – chỉnh tại đây nếu hãng nào không bán dòng sản phẩm đó. */
+const PAINT_BRANDS = getBrandsByKind('paint')
+  .map((b) => b.id)
+  .filter((id) => id !== 'sapa-epoxy');
+/** Sơn epoxy / sàn công nghiệp */
+const EPOXY_BRANDS = ['sapa-epoxy', 'jotun', 'nippon', 'kova', 'propan'];
+/** Bột trét xi măng */
+const PUTTY_BRANDS = getBrandsByKind('putty').map((b) => b.id);
+
 const whites = ['#ffffff', '#f8f1e4', '#efe6d2', '#e5ecef'];
 const warm = ['#f4a261', '#e9c46a', '#e76f51', '#f6bd60'];
 const cool = ['#a8dadc', '#8ecae6', '#90be6d', '#b8c0ff'];
@@ -9,18 +20,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-noi-that-min',
     name: 'Sơn nội thất mịn',
     categoryId: 'son-noi-that',
-    brands: [
-      'bach-tuyet',
-      'kova',
-      'mykolor',
-      'dulux',
-      'jotun',
-      'nippon',
-      'spec',
-      'expo',
-      'toa',
-      'joton',
-    ],
+    brands: PAINT_BRANDS,
     icon: 'home',
 
     short: 'Bề mặt mịn lì, lên màu chuẩn, phù hợp phòng khách – phòng ngủ.',
@@ -42,18 +42,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-noi-that-lau-chui',
     name: 'Sơn nội thất bóng mờ lau chùi',
     categoryId: 'son-noi-that',
-    brands: [
-      'bach-tuyet',
-      'kova',
-      'mykolor',
-      'dulux',
-      'jotun',
-      'nippon',
-      'spec',
-      'expo',
-      'toa',
-      'joton',
-    ],
+    brands: PAINT_BRANDS,
     icon: 'home',
 
     short: 'Lớp màng sơn bóng mờ, chùi rửa dễ dàng, chống bám bẩn.',
@@ -73,18 +62,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-ngoai-that-ben-mau',
     name: 'Sơn ngoại thất bền màu',
     categoryId: 'son-ngoai-that',
-    brands: [
-      'bach-tuyet',
-      'kova',
-      'mykolor',
-      'dulux',
-      'jotun',
-      'nippon',
-      'spec',
-      'expo',
-      'toa',
-      'joton',
-    ],
+    brands: PAINT_BRANDS,
     icon: 'building',
 
     short: 'Chịu nắng mưa khắc nghiệt, giữ màu tươi mới nhiều năm.',
@@ -106,18 +84,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-ngoai-that-bong',
     name: 'Sơn ngoại thất bóng chống rêu mốc',
     categoryId: 'son-ngoai-that',
-    brands: [
-      'bach-tuyet',
-      'kova',
-      'mykolor',
-      'dulux',
-      'jotun',
-      'nippon',
-      'spec',
-      'expo',
-      'toa',
-      'joton',
-    ],
+    brands: PAINT_BRANDS,
     icon: 'building',
 
     short: 'Bóng cao cấp, chống bám bẩn, kháng rêu mốc và tự làm sạch.',
@@ -137,7 +104,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-lot-kiem-noi-that',
     name: 'Sơn lót kháng kiềm nội thất',
     categoryId: 'son-lot',
-    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo', 'toa'],
+    brands: PAINT_BRANDS,
     icon: 'layers',
 
     short: 'Chống kiềm, tăng bám dính, giúp màu sơn phủ lên chuẩn hơn.',
@@ -157,7 +124,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-lot-kiem-ngoai-that',
     name: 'Sơn lót kháng kiềm ngoại thất',
     categoryId: 'son-lot',
-    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo', 'toa'],
+    brands: PAINT_BRANDS,
     icon: 'layers',
 
     short: 'Lớp lót chịu thời tiết, bảo vệ nền tường ngoài trời.',
@@ -176,7 +143,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'chong-tham-mau',
     name: 'Chống thấm màu',
     categoryId: 'chong-tham',
-    brands: ['kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'toa'],
+    brands: PAINT_BRANDS,
     icon: 'waterproof',
 
     short: 'Vừa chống thấm vừa trang trí, sơn trực tiếp lên tường ngoài.',
@@ -192,7 +159,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'chong-tham-tron-xi-mang',
     name: 'Chống thấm trộn xi măng',
     categoryId: 'chong-tham',
-    brands: ['kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'toa'],
+    brands: PAINT_BRANDS,
     icon: 'waterproof',
 
     short: 'Chống thấm 2 thành phần cho sàn mái, nhà vệ sinh, bể nước.',
@@ -206,7 +173,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'chong-tham-san-mai',
     name: 'Chống thấm sàn mái gốc PU',
     categoryId: 'chong-tham',
-    brands: ['kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'toa'],
+    brands: PAINT_BRANDS,
     icon: 'waterproof',
 
     short: 'Màng PU đàn hồi cao cho sân thượng, mái bê tông.',
@@ -220,7 +187,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'bot-tret-noi-that',
     name: 'Bột trét xi măng trong nhà',
     categoryId: 'bot-tret',
-    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo'],
+    brands: PUTTY_BRANDS,
     icon: 'wall',
 
     short: 'Làm phẳng mịn tường trong nhà, dễ chà nhám.',
@@ -234,7 +201,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'bot-tret-ngoai-that',
     name: 'Bột trét xi măng ngoài trời',
     categoryId: 'bot-tret',
-    brands: ['bach-tuyet', 'kova', 'mykolor', 'dulux', 'jotun', 'nippon', 'spec', 'expo'],
+    brands: PUTTY_BRANDS,
     icon: 'wall',
 
     short: 'Cường độ cao, chịu thời tiết cho tường ngoài trời.',
@@ -248,7 +215,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-dau-go-sat',
     name: 'Sơn dầu gỗ & sắt',
     categoryId: 'son-go-sat',
-    brands: ['bach-tuyet', 'kova', 'nippon', 'toa', 'joton'],
+    brands: PAINT_BRANDS,
     icon: 'metal',
 
     short: 'Màng sơn bóng đẹp cho cửa gỗ, cửa sắt, lan can.',
@@ -263,7 +230,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-chong-ri',
     name: 'Sơn chống rỉ',
     categoryId: 'son-go-sat',
-    brands: ['bach-tuyet', 'kova', 'nippon', 'toa', 'joton'],
+    brands: PAINT_BRANDS,
     icon: 'metal',
 
     short: 'Lớp lót chống rỉ, bảo vệ kim loại trước khi sơn phủ.',
@@ -278,7 +245,7 @@ export const wallPaintProducts: ProductSeed[] = [
     id: 'son-epoxy-san',
     name: 'Sơn epoxy sàn nhà xưởng',
     categoryId: 'son-san',
-    brands: ['kova', 'jotun', 'nippon'],
+    brands: EPOXY_BRANDS,
     icon: 'floor',
 
     short: 'Chịu mài mòn, chịu tải, dễ vệ sinh cho sàn công nghiệp.',

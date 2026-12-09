@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 
 import { CONTACT } from '@/config/site';
 import { ROUTES } from '@/constant/routes';
-import { brands } from '@/data/brands';
+import { getPopularBrands } from '@/data/brands';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 
 import PaintCanScene from './HeroScene/PaintCanScene';
@@ -57,8 +57,7 @@ export default function HeroSection() {
             data-hero
             className="text-ink/65 mx-auto mt-6 max-w-xl text-base opacity-0 md:text-lg lg:mx-0"
           >
-            {brands
-              .slice(0, 3)
+            {getPopularBrands('paint')
               .map((b) => b.name)
               .join(', ')}{' '}
             và nhiều hãng khác – cùng bột trét xi măng, rulo lăn sơn dầu, cọ, bao tay và vật tư công

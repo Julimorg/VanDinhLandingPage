@@ -61,15 +61,25 @@ export interface Product {
   icon: IconKey;
   badge?: string;
   featured?: boolean;
+  /** Optional reference price text, e.g. 'từ 250.000đ'. Leave empty to show 'liên hệ'. */
+  price?: string;
 }
 
 export type ProductSeed = Omit<Product, 'group'>;
+
+export type BrandKind = 'paint' | 'putty';
 
 export interface Brand {
   id: string;
   name: string;
   /** Short descriptor shown under the wordmark */
   tagline: string;
+  /** Which product lines the shop sells from this brand */
+  kinds: BrandKind[];
+  /** Kinds in which this brand is a best seller */
+  popular?: BrandKind[];
+  /** Logo files under /public/images/brands/<kind>/ */
+  logos?: Partial<Record<BrandKind, string>>;
 }
 
 export interface PaintColor {

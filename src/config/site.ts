@@ -9,6 +9,10 @@ export const SITE = {
   url: 'https://example.com',
 } as const;
 
+/** Ghi chú hiển thị cạnh giá sản phẩm */
+export const PRICE_NOTE =
+  'Giá chỉ mang tính tham khảo, có thể thay đổi theo thời điểm và số lượng.';
+
 export const CONTACT: ContactInfo = {
   phone: '0900 000 000',
   phoneRaw: '0900000000',

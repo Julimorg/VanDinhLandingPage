@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 
 import { CONTACT, SITE } from '@/config/site';
 import { NAV_ITEMS } from '@/constant/routes';
-import { brands } from '@/data/brands';
+import { getBrandsByKind, sortByPopularity } from '@/data/brands';
 import { getGroupsByEdition } from '@/data/groups';
 import { useEdition } from '@/hooks/useEdition';
 
@@ -21,7 +21,7 @@ export default function Footer() {
           <Logo light />
           <p className="mt-4 text-sm leading-relaxed">
             {edition === 'main'
-              ? `${SITE.slogan}. Bạch Tuyết, Kova, MyKolor… cùng bột trét, lăn sơn, cọ, bao tay và vật tư công trình.`
+              ? `${SITE.slogan}. Dulux, Jotun, MyKolor… cùng bột trét, lăn sơn, cọ, bao tay và vật tư công trình.`
               : 'Chuyên vật tư vẽ heo đất: nhũ, Kamai, kim tuyến, xăng nhật, xăng NC, bóng PU, bóng NC, keo tìm.'}
           </p>
         </div>
@@ -43,13 +43,15 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2 text-sm">
             {edition === 'main'
-              ? brands.slice(0, 6).map((b) => (
-                  <li key={b.id}>
-                    <Link to={`${routes.products}?brand=${b.id}`} className="hover:text-white">
-                      {b.name}
-                    </Link>
-                  </li>
-                ))
+              ? sortByPopularity(getBrandsByKind('paint'), 'paint')
+                  .slice(0, 6)
+                  .map((b) => (
+                    <li key={b.id}>
+                      <Link to={`${routes.products}?brand=${b.id}`} className="hover:text-white">
+                        {b.name}
+                      </Link>
+                    </li>
+                  ))
               : getGroupsByEdition('piggy').map((g) => (
                   <li key={g.id}>
                     <Link to={routes.products} className="hover:text-white">

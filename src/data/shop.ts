@@ -5,7 +5,7 @@ export const features: Feature[] = [
     icon: 'stock',
     title: 'Nhiều hãng, đủ dòng',
     description:
-      'Bạch Tuyết, Kova, MyKolor, Dulux, Jotun, Nippon… – so sánh và chọn hãng phù hợp ngân sách ngay tại một địa chỉ.',
+      'Dulux, Jotun, MyKolor, Nippon, Bạch Tuyết, Kova… – so sánh và chọn hãng phù hợp ngân sách ngay tại một địa chỉ.',
   },
   {
     icon: 'quality',

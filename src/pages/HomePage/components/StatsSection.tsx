@@ -1,13 +1,13 @@
 import { useRef } from 'react';
 
-import { brands } from '@/data/brands';
+import { getBrandsByKind } from '@/data/brands';
 import { getCategoriesByEdition } from '@/data/groups';
 import { products } from '@/data/products';
 import { useCountUp } from '@/hooks/useCountUp';
 import { useInView } from '@/hooks/useInView';
 
 const stats = [
-  { value: brands.length, suffix: '+', label: 'Hãng sơn phân phối' },
+  { value: getBrandsByKind('paint').length, suffix: '+', label: 'Hãng sơn phân phối' },
   { value: getCategoriesByEdition('main').length, suffix: '', label: 'Danh mục sản phẩm' },
   {
     value: products.filter((p) => p.group !== 'heo-dat').length,

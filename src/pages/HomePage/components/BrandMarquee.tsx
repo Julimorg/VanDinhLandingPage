@@ -1,7 +1,8 @@
-import { brands } from '@/data/brands';
+import { getBrandsByKind, sortByPopularity } from '@/data/brands';
 
 export default function BrandMarquee() {
-  const items = [...brands, ...brands];
+  const list = sortByPopularity(getBrandsByKind('paint'), 'paint');
+  const items = [...list, ...list];
   return (
     <div className="border-line bg-night overflow-hidden border-y py-5 text-white">
       <div className="animate-marquee flex w-max gap-12 whitespace-nowrap">

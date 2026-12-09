@@ -1,20 +1,92 @@
-import type { Brand } from '@/interface/product';
+import type { Brand, BrandKind } from '@/interface/product';
+
+const L = (kind: BrandKind, file: string) => `/images/brands/${kind}/${file}`;
 
 /**
- * Các hãng sơn nước phổ biến tại Việt Nam.
- * ⚠️ Chỉnh danh sách này đúng với các hãng thực tế cửa hàng đang bán.
+ * Các hãng cửa hàng đang bán.
+ * - kinds: 'paint' = sơn nước, 'putty' = bột trét xi măng
+ * - popular: hãng được ưa chuộng / mua nhiều nhất
+ * - logos: file logo trong public/images/brands/<paint|putty>/ (để trống nếu chưa có → hiển thị tên hãng)
  */
 export const brands: Brand[] = [
-  { id: 'bach-tuyet', name: 'Bạch Tuyết', tagline: 'Sơn nước phổ thông' },
-  { id: 'kova', name: 'Kova', tagline: 'Sơn & chống thấm' },
-  { id: 'mykolor', name: 'MyKolor', tagline: 'Sơn nước cao cấp' },
-  { id: 'dulux', name: 'Dulux', tagline: 'Sơn nội – ngoại thất' },
-  { id: 'jotun', name: 'Jotun', tagline: 'Sơn nước & công nghiệp' },
-  { id: 'nippon', name: 'Nippon', tagline: 'Sơn nước & chống thấm' },
-  { id: 'spec', name: 'Spec', tagline: 'Sơn nước kinh tế' },
-  { id: 'expo', name: 'Expo', tagline: 'Sơn nước dân dụng' },
-  { id: 'toa', name: 'TOA', tagline: 'Sơn nước & công trình' },
-  { id: 'joton', name: 'Joton', tagline: 'Sơn nước dân dụng' },
+  {
+    id: 'dulux',
+    name: 'Dulux',
+    tagline: 'Sơn nước & bột trét',
+    kinds: ['paint', 'putty'],
+    popular: ['paint'],
+    logos: { paint: L('paint', 'dulux.png'), putty: L('putty', 'dulux.png') },
+  },
+  {
+    id: 'jotun',
+    name: 'Jotun',
+    tagline: 'Sơn nước cao cấp',
+    kinds: ['paint'],
+    popular: ['paint'],
+    logos: { paint: L('paint', 'jotun.svg') },
+  },
+  {
+    id: 'mykolor',
+    name: 'MyKolor',
+    tagline: 'Sơn nước cao cấp',
+    kinds: ['paint'],
+    popular: ['paint'],
+    logos: { paint: L('paint', 'mykolor.svg') },
+  },
+  {
+    id: 'nippon',
+    name: 'Nippon',
+    tagline: 'Sơn nước & chống thấm',
+    kinds: ['paint'],
+    logos: { paint: L('paint', 'nippon.svg') },
+  },
+  { id: 'bach-tuyet', name: 'Bạch Tuyết', tagline: 'Sơn nước & sơn dầu', kinds: ['paint'] },
+  {
+    id: 'kova',
+    name: 'Kova',
+    tagline: 'Sơn & chống thấm',
+    kinds: ['paint'],
+    logos: { paint: L('paint', 'kova.png') },
+  },
+  {
+    id: 'toa',
+    name: 'TOA',
+    tagline: 'Sơn nước & công trình',
+    kinds: ['paint'],
+    logos: { paint: L('paint', 'toa.png') },
+  },
+  { id: 'ajmeco', name: 'Ajmeco', tagline: 'Sơn nước', kinds: ['paint'] },
+  { id: 'mika', name: 'Mika', tagline: 'Sơn nước', kinds: ['paint'] },
+  { id: 'redsun', name: 'Redsun', tagline: 'Sơn nước', kinds: ['paint'] },
+  { id: 'atm', name: 'ATM', tagline: 'Sơn nước & sơn xịt', kinds: ['paint'] },
+  { id: 'expo', name: 'Expo', tagline: 'Sơn nước dân dụng', kinds: ['paint'] },
+  { id: 'propan', name: 'Propan', tagline: 'Sơn công trình', kinds: ['paint'] },
+  { id: 'sapa-epoxy', name: 'Sapa Epoxy', tagline: 'Sơn epoxy', kinds: ['paint'] },
+  { id: 'yako', name: 'Yako', tagline: 'Sơn nước', kinds: ['paint'] },
+  { id: 'apm', name: 'APM', tagline: 'Sơn nước', kinds: ['paint'] },
+  { id: 'son-asia', name: 'Sơn Asia', tagline: 'Sơn nước', kinds: ['paint'] },
+  {
+    id: 'viet-my',
+    name: 'Việt Mỹ',
+    tagline: 'Bột trét xi măng',
+    kinds: ['putty'],
+    popular: ['putty'],
+  },
+  {
+    id: 'maxilite',
+    name: 'Maxilite',
+    tagline: 'Bột trét xi măng',
+    kinds: ['putty'],
+    popular: ['putty'],
+    logos: { putty: L('putty', 'maxilite.png') },
+  },
 ];
 
 export const getBrand = (id: string) => brands.find((b) => b.id === id);
+export const getBrandsByKind = (kind: BrandKind) => brands.filter((b) => b.kinds.includes(kind));
+export const getPopularBrands = (kind: BrandKind) =>
+  brands.filter((b) => b.popular?.includes(kind));
+export const isPopular = (b: Brand, kind: BrandKind) => !!b.popular?.includes(kind);
+/** Popular brands first, keeping the declared order otherwise. */
+export const sortByPopularity = (list: Brand[], kind: BrandKind) =>
+  [...list].sort((a, b) => Number(isPopular(b, kind)) - Number(isPopular(a, kind)));
