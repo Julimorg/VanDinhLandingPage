@@ -14,6 +14,8 @@ export default defineConfig({
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules/three')) return 'three';
+          if (id.includes('animejs')) return 'anime';
+          if (id.includes('react-dom') || id.includes('react-router')) return 'react-vendor';
           if (id.includes('@mui') || id.includes('@emotion')) return 'mui';
         },
       },

@@ -13,7 +13,22 @@ const ProductDetailPage = lazy(() => import('@/pages/ProductDetailPage/ProductDe
 const ColorPage = lazy(() => import('@/pages/ColorPage/ColorPage'));
 const AboutUsPage = lazy(() => import('@/pages/AboutUsPage/AboutUsPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage/ContactPage'));
+const PigTrialPage = lazy(() => import('@/pages/PigTrialPage/PigTrialPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage/NotFoundPage'));
+
+// Warm the route chunks (not the heavy 3D one) once the browser is idle.
+if (typeof window !== 'undefined') {
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number })
+    .requestIdleCallback;
+  const warm = () => {
+    void import('@/pages/ProductPage/ProductPage');
+    void import('@/pages/ProductDetailPage/ProductDetailPage');
+    void import('@/pages/AboutUsPage/AboutUsPage');
+    void import('@/pages/ContactPage/ContactPage');
+  };
+  if (idle) idle(warm);
+  else setTimeout(warm, 2000);
+}
 
 export default function App() {
   return (
@@ -39,6 +54,7 @@ export default function App() {
           <Route path={ROUTES.piggyHome} element={<PiggyHomePage />} />
           <Route path={ROUTES.piggyProducts} element={<ProductPage />} />
           <Route path={ROUTES.piggyProductDetail()} element={<ProductDetailPage />} />
+          <Route path={ROUTES.piggyTrial} element={<PigTrialPage />} />
           <Route path={ROUTES.piggyContact} element={<ContactPage />} />
         </Route>
         <Route element={<MainLayout edition="main" />}>

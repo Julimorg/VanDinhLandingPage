@@ -14,9 +14,15 @@ export default function PiggyHomePage() {
         description="Nhũ, Kamai, kim tuyến, xăng nhật, xăng NC, bóng PU, bóng NC, keo tìm và dụng cụ vẽ heo đất."
       />
       <PiggyHero />
-      <PiggyCategories />
-      <PiggyFeatured />
-      <PiggyWorkflow />
+      <div className="defer-render">
+        <PiggyCategories />
+      </div>
+      <div className="defer-render">
+        <PiggyFeatured />
+      </div>
+      <div className="defer-render">
+        <PiggyWorkflow />
+      </div>
       <CTASection />
     </>
   );

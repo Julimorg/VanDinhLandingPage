@@ -1,4 +1,5 @@
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 
 import { productPath } from '@/constant/routes';
@@ -8,7 +9,7 @@ import type { Product } from '@/interface/product';
 
 import ProductIcon from './ProductIcon';
 
-export default function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product }: { product: Product }) {
   const category = getCategory(product.categoryId);
   return (
     <Link
@@ -69,3 +70,5 @@ export default function ProductCard({ product }: { product: Product }) {
     </Link>
   );
 }
+
+export default memo(ProductCard);

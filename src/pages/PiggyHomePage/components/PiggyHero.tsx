@@ -33,8 +33,8 @@ export default function PiggyHero() {
             >
               Xem vật tư
             </Button>
-            <Button component={Link} to={ROUTES.piggyContact} size="large" variant="outlined">
-              Liên hệ báo giá
+            <Button component={Link} to={ROUTES.piggyTrial} size="large" variant="outlined">
+              Thử màu 3D
             </Button>
           </div>
         </Reveal>

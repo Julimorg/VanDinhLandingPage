@@ -3,6 +3,7 @@ import { animate } from 'animejs';
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
+import { ROUTES } from '@/constant/routes';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 import type { EditionId } from '@/interface/product';
 import { lightTheme, piggyTheme } from '@/themes/theme';
@@ -32,7 +33,7 @@ export default function MainLayout({ edition }: { edition: EditionId }) {
           <Outlet />
         </main>
         <Footer />
-        <FloatingContact />
+        {pathname !== ROUTES.piggyTrial && <FloatingContact />}
       </div>
     </ThemeProvider>
   );

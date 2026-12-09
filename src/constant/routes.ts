@@ -11,6 +11,7 @@ export const ROUTES = {
   piggyProducts: '/heo-dat/san-pham',
   piggyProductDetail: (id = ':id') => `/heo-dat/san-pham/${id}`,
   piggyContact: '/heo-dat/lien-he',
+  piggyTrial: '/heo-dat/thu-mau',
 } as const;
 
 export const EDITION_ROUTES = {
@@ -39,6 +40,7 @@ export const NAV_ITEMS: Record<EditionId, { label: string; to: string }[]> = {
   piggy: [
     { label: 'Trang chủ', to: ROUTES.piggyHome },
     { label: 'Sản phẩm', to: ROUTES.piggyProducts },
+    { label: 'Thử màu', to: ROUTES.piggyTrial },
     { label: 'Liên hệ', to: ROUTES.piggyContact },
   ],
 };

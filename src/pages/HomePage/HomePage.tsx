@@ -19,13 +19,27 @@ export default function HomePage() {
       <HeroSection />
       <BrandMarquee />
       <BrandGrid />
-      <PuttyBrands />
-      <CategoryShowcase />
-      <FeaturedProducts />
-      <WhyUsSection />
-      <StatsSection />
-      <OrderSteps />
-      <PiggyTeaser />
+      <div className="defer-render">
+        <PuttyBrands />
+      </div>
+      <div className="defer-render">
+        <CategoryShowcase />
+      </div>
+      <div className="defer-render">
+        <FeaturedProducts />
+      </div>
+      <div className="defer-render">
+        <WhyUsSection />
+      </div>
+      <div className="defer-render">
+        <StatsSection />
+      </div>
+      <div className="defer-render">
+        <OrderSteps />
+      </div>
+      <div className="defer-render">
+        <PiggyTeaser />
+      </div>
       <CTASection />
     </>
   );

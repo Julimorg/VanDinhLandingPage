@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import '@fontsource/roboto/300.css';
 @import '@fontsource/roboto/400.css';
 @import '@fontsource/roboto/500.css';
 @import '@fontsource/roboto/700.css';
@@ -106,4 +105,10 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Skip rendering of off-screen sections until they approach the viewport. */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }

@@ -15,6 +15,7 @@ export default function BrandLogo({ brand, kind, className = 'h-12' }: Props) {
         src={src}
         alt={brand.name}
         loading="lazy"
+        decoding="async"
         className={`${className} w-auto max-w-full object-contain`}
       />
     );
