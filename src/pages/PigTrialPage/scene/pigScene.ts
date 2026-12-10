@@ -66,8 +66,8 @@ export function createPigScene(host: HTMLElement, reducedMotion: boolean): PigSc
   const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = env;
   const camera = new PerspectiveCamera(35, host.clientWidth / host.clientHeight, 0.1, 100);
-  scene.add(new AmbientLight(0xffffff, 0.45));
-  const key = new DirectionalLight(0xffffff, 2.2);
+  scene.add(new AmbientLight(0xffffff, 0.25));
+  const key = new DirectionalLight(0xffffff, 1.5);
   key.position.set(3, 5, 5);
   scene.add(key);
   const rim = new DirectionalLight(0xffffff, 1.2);
@@ -87,13 +87,14 @@ export function createPigScene(host: HTMLElement, reducedMotion: boolean): PigSc
     roughness: 0.5,
   });
   const partMat = new MeshPhysicalMaterial({ color: '#d4af37', metalness: 0.05, roughness: 0.5 });
+  const tongueMat = new MeshStandardMaterial({ color: '#7a4b47', roughness: 0.5 });
   const darkMat = new MeshStandardMaterial({ color: '#17171c', roughness: 0.35 });
 
   // ---------- Pig ----------
   const pig = new Group();
   const bodyGeo = new SphereGeometry(1, 96, 64);
   const body = new Mesh(bodyGeo, bodyMat);
-  body.scale.set(1.3, 1.05, 1.05);
+  body.scale.set(1.0, 1.15, 1.02);
   pig.add(body);
 
   // glitter shell (only the body)
@@ -118,38 +119,63 @@ export function createPigScene(host: HTMLElement, reducedMotion: boolean): PigSc
   glitter.visible = false;
   pig.add(glitter);
 
-  const snout = new Mesh(new CylinderGeometry(0.4, 0.42, 0.4, 48), partMat);
+  // Chubby sitting pig (modelled on the reference photo): egg body + big head.
+  const head = new Mesh(bodyGeo, partMat);
+  head.scale.set(0.98, 0.88, 1.05);
+  head.position.set(0.3, 1.02, 0);
+  pig.add(head);
+  const snout = new Mesh(new CylinderGeometry(0.3, 0.32, 0.2, 40), partMat);
   snout.rotation.z = Math.PI / 2;
-  snout.position.set(1.32, -0.12, 0);
+  snout.position.set(1.22, 0.9, 0);
+  snout.scale.set(1, 1, 1.15);
   pig.add(snout);
-  [-0.15, 0.15].forEach((z) => {
-    const n = new Mesh(new SphereGeometry(0.055, 16, 16), darkMat);
-    n.position.set(1.54, -0.12, z);
-    n.scale.set(0.5, 1.3, 1);
+  [-0.1, 0.1].forEach((z) => {
+    const n = new Mesh(new SphereGeometry(0.045, 16, 16), darkMat);
+    n.position.set(1.33, 0.9, z);
+    n.scale.set(0.45, 1.2, 0.8);
     pig.add(n);
   });
+  // open laughing mouth + tongue
+  const mouth = new Mesh(new SphereGeometry(0.2, 24, 16), darkMat);
+  mouth.position.set(1.1, 0.58, 0);
+  mouth.scale.set(0.4, 0.5, 1.25);
+  pig.add(mouth);
+  const tongue = new Mesh(new SphereGeometry(0.12, 16, 16), tongueMat);
+  tongue.position.set(1.12, 0.52, 0);
+  tongue.scale.set(0.4, 0.5, 1.2);
+  pig.add(tongue);
   [-1, 1].forEach((s) => {
-    const eye = new Mesh(new SphereGeometry(0.1, 24, 24), darkMat);
-    eye.position.set(1.0, 0.32, s * 0.55);
+    // closed smiling eye (arc) with a short lash
+    const eye = new Mesh(new TorusGeometry(0.115, 0.018, 8, 24, Math.PI), darkMat);
+    eye.position.set(1.1, 1.2, s * 0.5);
+    eye.rotation.y = Math.PI / 2 - s * 0.45;
     pig.add(eye);
-    const ear = new Mesh(new ConeGeometry(0.3, 0.55, 4), partMat);
-    ear.position.set(0.7, 0.98, s * 0.5);
-    ear.rotation.set(s * 0.35, 0.8, -0.35);
+    const ear = new Mesh(new ConeGeometry(0.4, 0.7, 32), partMat);
+    ear.scale.set(1, 1, 0.45);
+    ear.position.set(0.15, 1.78, s * 0.68);
+    ear.rotation.set(s * 0.35, s * 0.7, -0.1);
     pig.add(ear);
-    [0.65, -0.65].forEach((x) => {
-      const leg = new Mesh(new CylinderGeometry(0.22, 0.26, 0.55, 24), partMat);
-      leg.position.set(x, -1.0, s * 0.5);
-      pig.add(leg);
-    });
+    // front feet
+    const foot = new Mesh(bodyGeo, partMat);
+    foot.scale.set(0.34, 0.2, 0.26);
+    foot.position.set(0.78, -1.08, s * 0.38);
+    pig.add(foot);
+    // haunches
+    const haunch = new Mesh(bodyGeo, partMat);
+    haunch.scale.set(0.62, 0.5, 0.36);
+    haunch.position.set(-0.25, -0.75, s * 0.78);
+    pig.add(haunch);
   });
-  const tail = new Mesh(new TorusGeometry(0.14, 0.045, 12, 24, Math.PI * 1.6), partMat);
-  tail.position.set(-1.35, 0.25, 0);
+  const tail = new Mesh(new TorusGeometry(0.13, 0.04, 12, 24, Math.PI * 1.6), partMat);
+  tail.position.set(-0.98, -0.45, 0);
   tail.rotation.y = Math.PI / 2;
   pig.add(tail);
-  const slot = new Mesh(new BoxGeometry(0.7, 0.05, 0.12), darkMat);
-  slot.position.set(-0.05, 1.04, 0);
+  const slot = new Mesh(new BoxGeometry(0.55, 0.05, 0.1), darkMat);
+  slot.position.set(-0.5, 0.98, 0);
+  slot.rotation.z = 0.55;
   pig.add(slot);
-  pig.position.y = 0.1;
+  pig.position.y = -0.4;
+  pig.rotation.y = -0.9;
   scene.add(pig);
 
   // soft contact shadow
@@ -162,11 +188,11 @@ export function createPigScene(host: HTMLElement, reducedMotion: boolean): PigSc
   sc.fillStyle = g;
   sc.fillRect(0, 0, 128, 128);
   const shadow = new Mesh(
-    new CircleGeometry(2.3, 32),
+    new CircleGeometry(1.9, 32),
     new MeshBasicMaterial({ map: new CanvasTexture(sh), transparent: true, depthWrite: false }),
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -1.43;
+  shadow.position.y = -1.57;
   scene.add(shadow);
 
   // ---------- Controls ----------
@@ -193,8 +219,8 @@ export function createPigScene(host: HTMLElement, reducedMotion: boolean): PigSc
     if (!w || !h) return;
     renderer.setSize(w, h);
     camera.aspect = w / h;
-    const d = Math.max(5.9, 7.4 / camera.aspect) + 0.4;
-    camera.position.set(d * 0.45, d * 0.16, d * 0.88);
+    const d = Math.max(7.6, 6.6 / camera.aspect);
+    camera.position.set(d * 0.3, d * 0.12, d * 0.95);
     controls.minDistance = d * 0.55;
     controls.maxDistance = d * 1.4;
     camera.updateProjectionMatrix();
@@ -277,7 +303,7 @@ export function createPigScene(host: HTMLElement, reducedMotion: boolean): PigSc
           : 0.34;
       m.clearcoat = f.clearcoat;
       m.clearcoatRoughness = f.ccRough;
-      m.envMapIntensity = metal ? 1.5 : 1.1;
+      m.envMapIntensity = metal ? 1.5 : 0.55;
       m.needsUpdate = true;
     }
   };

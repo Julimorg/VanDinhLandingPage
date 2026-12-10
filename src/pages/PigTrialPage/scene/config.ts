@@ -68,12 +68,12 @@ export const FINISHES: { id: Finish; name: string; hint: string }[] = [
 ];
 
 export const DEFAULT_CONFIG: PigConfig = {
-  baseId: 'nhu-vang',
-  metallic: true,
+  baseId: 'trang',
+  metallic: false,
   finish: 'pu',
   glitter: { on: false, color: 'rainbow', density: 0.5 },
-  pattern: { id: 'swirl', color: '#ffffff', width: 2 },
-  brush: { color: '#ffffff', size: 3 },
+  pattern: { id: 'none', color: '#d62839', width: 2 },
+  brush: { color: '#d62839', size: 3 },
 };
 
 export const getBase = (id: string) => BASE_COLORS.find((b) => b.id === id) ?? BASE_COLORS[0];
