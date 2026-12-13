@@ -56,3 +56,11 @@ export async function loadCatalog(key: string): Promise<CatalogGroup[]> {
   if (!load) return [];
   return groupCatalog((await load()).default);
 }
+
+/** Tải nhiều file danh mục theo tiền tố khoá (vd 'paint-', 'putty-'). */
+export async function loadCatalogKeys(prefixes: string[]) {
+  const keys = Object.keys(loaders)
+    .map((f) => f.replace('./data/', '').replace('.ts', ''))
+    .filter((k) => prefixes.some((p) => k.startsWith(p)));
+  return Promise.all(keys.map(async (key) => ({ key, groups: await loadCatalog(key) })));
+}

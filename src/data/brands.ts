@@ -76,9 +76,9 @@ export const brands: Brand[] = [
     id: 'maxilite',
     name: 'Maxilite',
     tagline: 'Bột trét xi măng',
-    kinds: ['putty'],
+    kinds: ['paint', 'putty'],
     popular: ['putty'],
-    logos: { putty: L('putty', 'maxilite.png') },
+    logos: { paint: L('putty', 'maxilite.png'), putty: L('putty', 'maxilite.png') },
   },
 ];
 

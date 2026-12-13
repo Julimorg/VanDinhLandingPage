@@ -7,12 +7,20 @@ import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
 import { ROUTES } from '@/constant/routes';
 import { getBrandsByKind, getPopularBrands, isPopular } from '@/data/brands';
-import { products } from '@/data/products';
+import { useShopItems } from '@/hooks/useShopItems';
 import type { Brand, BrandKind } from '@/interface/product';
 
-const countOf = (brand: Brand) => products.filter((p) => p.brands?.includes(brand.id)).length;
-
-function BrandTile({ brand, kind, big }: { brand: Brand; kind: BrandKind; big?: boolean }) {
+function BrandTile({
+  brand,
+  kind,
+  big,
+  count,
+}: {
+  brand: Brand;
+  kind: BrandKind;
+  big?: boolean;
+  count?: number;
+}) {
   return (
     <Link
       to={ROUTES.brand(brand.id)}
@@ -34,13 +42,18 @@ function BrandTile({ brand, kind, big }: { brand: Brand; kind: BrandKind; big?: 
         <BrandLogo brand={brand} kind={kind} className={big ? 'h-16 md:h-20' : 'h-10'} />
       </div>
       <div className="text-ink/55 text-center text-xs">
-        {brand.tagline} · {countOf(brand)} mặt hàng
+        {brand.tagline}
+        {count === undefined ? '' : count > 0 ? ` · ${count} mặt hàng` : ' · đang cập nhật'}
       </div>
     </Link>
   );
 }
 
 export default function BrandGrid() {
+  const { items } = useShopItems('main');
+  const counts = new Map<string, number>();
+  items.forEach((i) => i.brandId && counts.set(i.brandId, (counts.get(i.brandId) ?? 0) + 1));
+  const ready = items.length > 0;
   const popular = getPopularBrands('paint');
   const others = getBrandsByKind('paint').filter((b) => !isPopular(b, 'paint'));
   return (
@@ -59,7 +72,12 @@ export default function BrandGrid() {
       <div className="grid gap-4 sm:grid-cols-3">
         {popular.map((b, i) => (
           <Reveal key={b.id} delay={i * 100}>
-            <BrandTile brand={b} kind="paint" big />
+            <BrandTile
+              brand={b}
+              kind="paint"
+              big
+              count={ready ? (counts.get(b.id) ?? 0) : undefined}
+            />
           </Reveal>
         ))}
       </div>
@@ -71,7 +89,7 @@ export default function BrandGrid() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
         {others.map((b, i) => (
           <Reveal key={b.id} delay={(i % 5) * 70}>
-            <BrandTile brand={b} kind="paint" />
+            <BrandTile brand={b} kind="paint" count={ready ? (counts.get(b.id) ?? 0) : undefined} />
           </Reveal>
         ))}
       </div>

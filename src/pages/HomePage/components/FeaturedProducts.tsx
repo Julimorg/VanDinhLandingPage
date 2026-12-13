@@ -1,17 +1,41 @@
+import Button from '@mui/material/Button';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
-import ProductCard from '@/components/ProductCard';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
+import ShopGrid, { ShopSkeleton } from '@/components/ShopGrid';
+import { ROUTES } from '@/constant/routes';
+import { getBrand, isPopular } from '@/data/brands';
 import { getGroupsByEdition } from '@/data/groups';
 import { getFeaturedProducts } from '@/data/products';
+import type { ShopItem } from '@/data/shopItems';
+import { useShopItems } from '@/hooks/useShopItems';
 import type { GroupId } from '@/interface/product';
 
 export default function FeaturedProducts() {
   const [group, setGroup] = useState<GroupId>('son-nuoc');
-  const list = getFeaturedProducts().filter((p) => p.group === group);
+  const { items, loading } = useShopItems('main');
+  const list: ShopItem[] = (() => {
+    if (group === 'vat-tu') {
+      const ids = new Set(getFeaturedProducts().map((p) => p.id));
+      return items.filter((i) => i.group === 'vat-tu' && ids.has(i.id)).slice(0, 8);
+    }
+    // Mỗi hãng một mặt hàng, hãng ưa chuộng lên trước.
+    const seen = new Set<string>();
+    const picks = items.filter((i) => {
+      if (i.group !== 'son-nuoc' || !i.brandId || seen.has(i.brandId)) return false;
+      seen.add(i.brandId);
+      return true;
+    });
+    const pop = (i: ShopItem) => {
+      const b = i.brandId ? getBrand(i.brandId) : undefined;
+      return b && (isPopular(b, 'paint') || isPopular(b, 'putty')) ? 1 : 0;
+    };
+    return picks.sort((a, b) => pop(b) - pop(a)).slice(0, 8);
+  })();
 
   return (
     <section className="py-16 md:py-24">
@@ -43,13 +67,17 @@ export default function FeaturedProducts() {
             ))}
           </Tabs>
         </Reveal>
-        <div key={group} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {list.map((p, i) => (
-            <Reveal key={p.id} delay={i * 100}>
-              <ProductCard product={p} />
-            </Reveal>
-          ))}
-        </div>
+        {loading ? (
+          <ShopSkeleton n={4} />
+        ) : (
+          <ShopGrid key={group} items={list}>
+            <div className="mt-10 text-center">
+              <Button component={Link} to={ROUTES.products} variant="outlined" size="large">
+                Xem tất cả sản phẩm
+              </Button>
+            </div>
+          </ShopGrid>
+        )}
       </div>
     </section>
   );

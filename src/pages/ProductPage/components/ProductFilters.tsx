@@ -5,15 +5,23 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
 
-import { brands, isPopular, sortByPopularity } from '@/data/brands';
-import { getCategoriesByGroup, getGroupsByEdition } from '@/data/groups';
+import { getBrand, isPopular } from '@/data/brands';
+import { getGroupsByEdition } from '@/data/groups';
 import { useEdition } from '@/hooks/useEdition';
+
+export interface FilterOption {
+  id: string;
+  name: string;
+  count: number;
+}
 
 interface Props {
   group: string;
   category: string;
   brand: string;
   query: string;
+  categories: FilterOption[];
+  brandOptions: FilterOption[];
   onGroup: (g: string) => void;
   onCategory: (c: string) => void;
   onBrand: (b: string) => void;
@@ -25,6 +33,8 @@ export default function ProductFilters({
   category,
   brand,
   query,
+  categories,
+  brandOptions,
   onGroup,
   onCategory,
   onBrand,
@@ -33,12 +43,9 @@ export default function ProductFilters({
   const { edition } = useEdition();
   const edGroups = getGroupsByEdition(edition);
   const single = edGroups.length === 1;
-  const activeGroups = group === 'all' ? edGroups : edGroups.filter((g) => g.id === group);
-  const cats = activeGroups.flatMap((g) => getCategoriesByGroup(g.id));
-  const showBrands = edition === 'main' && (group === 'all' || group === 'son-nuoc');
 
   return (
-    <div className="border-line bg-paper mb-10 space-y-5 rounded-2xl border p-4 md:p-6">
+    <div className="border-line bg-paper mb-8 space-y-5 rounded-2xl border p-4 md:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {!single ? (
           <Tabs
@@ -62,7 +69,7 @@ export default function ProductFilters({
           placeholder="Tìm sản phẩm..."
           value={query}
           onChange={(e) => onQuery(e.target.value)}
-          sx={{ maxWidth: { lg: 280 } }}
+          sx={{ maxWidth: { lg: 300 } }}
           slotProps={{
             input: {
               startAdornment: (
@@ -80,19 +87,19 @@ export default function ProductFilters({
           color={category === 'all' ? 'primary' : 'default'}
           onClick={() => onCategory('all')}
         />
-        {cats.map((c) => (
+        {categories.map((c) => (
           <Chip
             key={c.id}
-            label={c.name}
+            label={`${c.name} (${c.count})`}
             color={category === c.id ? 'primary' : 'default'}
             onClick={() => onCategory(c.id)}
           />
         ))}
       </div>
-      {showBrands && (
+      {brandOptions.length > 0 && (
         <div className="border-line border-t pt-4">
           <p className="text-ink/50 mb-2 text-xs font-bold tracking-widest uppercase">
-            Hãng sơn & bột trét (★ = được ưa chuộng)
+            Hãng (★ = được ưa chuộng)
           </p>
           <div className="flex flex-wrap gap-2">
             <Chip
@@ -101,15 +108,19 @@ export default function ProductFilters({
               color={brand === 'all' ? 'primary' : 'default'}
               onClick={() => onBrand('all')}
             />
-            {sortByPopularity(brands, 'paint').map((b) => (
-              <Chip
-                key={b.id}
-                variant={brand === b.id ? 'filled' : 'outlined'}
-                label={isPopular(b, 'paint') || isPopular(b, 'putty') ? `★ ${b.name}` : b.name}
-                color={brand === b.id ? 'primary' : 'default'}
-                onClick={() => onBrand(b.id)}
-              />
-            ))}
+            {brandOptions.map((o) => {
+              const b = getBrand(o.id);
+              const star = b && (isPopular(b, 'paint') || isPopular(b, 'putty'));
+              return (
+                <Chip
+                  key={o.id}
+                  variant={brand === o.id ? 'filled' : 'outlined'}
+                  label={`${star ? '★ ' : ''}${o.name} (${o.count})`}
+                  color={brand === o.id ? 'primary' : 'default'}
+                  onClick={() => onBrand(o.id)}
+                />
+              );
+            })}
           </div>
         </div>
       )}
