@@ -14,6 +14,7 @@ const ColorPage = lazy(() => import('@/pages/ColorPage/ColorPage'));
 const AboutUsPage = lazy(() => import('@/pages/AboutUsPage/AboutUsPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage/ContactPage'));
 const PigTrialPage = lazy(() => import('@/pages/PigTrialPage/PigTrialPage'));
+const CatalogPage = lazy(() => import('@/pages/CatalogPage/CatalogPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage/NotFoundPage'));
 
 // Warm the route chunks (not the heavy 3D one) once the browser is idle.
@@ -45,6 +46,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path={ROUTES.products} element={<ProductPage />} />
           <Route path={ROUTES.productDetail()} element={<ProductDetailPage />} />
+          <Route path={ROUTES.brand()} element={<CatalogPage />} />
           <Route path={ROUTES.colors} element={<ColorPage />} />
           <Route path={ROUTES.about} element={<AboutUsPage />} />
           <Route path={ROUTES.contact} element={<ContactPage />} />
@@ -54,6 +56,7 @@ export default function App() {
           <Route path={ROUTES.piggyHome} element={<PiggyHomePage />} />
           <Route path={ROUTES.piggyProducts} element={<ProductPage />} />
           <Route path={ROUTES.piggyProductDetail()} element={<ProductDetailPage />} />
+          <Route path={ROUTES.piggyCatalog} element={<CatalogPage piggy />} />
           <Route path={ROUTES.piggyTrial} element={<PigTrialPage />} />
           <Route path={ROUTES.piggyContact} element={<ContactPage />} />
         </Route>

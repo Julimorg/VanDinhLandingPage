@@ -15,7 +15,7 @@ const countOf = (brand: Brand) => products.filter((p) => p.brands?.includes(bran
 function BrandTile({ brand, kind, big }: { brand: Brand; kind: BrandKind; big?: boolean }) {
   return (
     <Link
-      to={`${ROUTES.products}?brand=${brand.id}`}
+      to={ROUTES.brand(brand.id)}
       className={`group border-line bg-paper hover:border-ink relative flex h-full flex-col justify-between rounded-2xl border p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl ${big ? 'min-h-52' : 'min-h-36'}`}
     >
       <div className="flex items-start justify-between">

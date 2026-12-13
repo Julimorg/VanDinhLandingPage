@@ -1,0 +1,23 @@
+/** Danh mục sản phẩm – nhập từ file Google Docs của cửa hàng. Chưa kèm giá. Dòng: 'loại|tên|quy cách|đơn vị' */
+export default [
+  'Sơn xịt|ATM A243 Wool Beige||',
+  'Sơn xịt|ATM A241 Medium Yellow||',
+  'Sơn xịt|ATM A203 Trắng sứ xám||',
+  'Sơn xịt|ATM A10 Clear||',
+  'Sơn xịt|ATM A200 White||',
+  'Sơn xịt|ATM A212 Flat Black||',
+  'Sơn xịt|ATM A281 Machine Green||',
+  'Sơn xịt|ATM A299 Rose||',
+  'Sơn xịt|ATM A239 Deep Red||',
+  'Sơn xịt|ATM A265 Cocoa Brown||',
+  'Sơn xịt|ATM A240 Violet||',
+  'Sơn xịt|ATM A230 Dark Green||',
+  'Sơn xịt|ATM A242 River Blue||',
+  'Sơn xịt|ATM A236 Dolphin||',
+  'Sơn xịt|ATM A300 Bright Silver||',
+  'Sơn xịt|ATM H012 Honda Dream||',
+  'Sơn xịt|ATM A400 Rich Gold||',
+  'Sơn xịt|ATM A228 Gold||',
+  'Sơn xịt chịu nhiệt|Sơn xịt chịu nhiệt ATM H660 Black||',
+  'Sơn xịt chịu nhiệt|Sơn xịt chịu nhiệt ATM H680 Silver||',
+] as string[];

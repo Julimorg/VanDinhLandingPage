@@ -21,7 +21,7 @@ export default function PuttyBrands() {
           {list.map((b, i) => (
             <Reveal key={b.id} delay={i * 100}>
               <Link
-                to={`${ROUTES.products}?brand=${b.id}&category=bot-tret`}
+                to={ROUTES.brand(b.id)}
                 className="group border-line bg-paper hover:border-ink flex h-full min-h-48 flex-col items-center justify-between rounded-2xl border p-6 text-center transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <span
@@ -35,6 +35,12 @@ export default function PuttyBrands() {
             </Reveal>
           ))}
         </div>
+        <p className="text-ink/60 mt-6 text-center text-sm">
+          Ngoài ra còn Tavaco, Spec Walli, Boss, Joton, Meton –{' '}
+          <Link to={ROUTES.brand('bot-tret-khac')} className="text-ink font-semibold underline">
+            xem bột trét các hãng khác
+          </Link>
+        </p>
       </div>
     </section>
   );
