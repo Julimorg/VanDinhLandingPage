@@ -54,6 +54,36 @@ export const colorBrands: ColorBrand[] = [
     ],
   },
   {
+    id: 'atm',
+    name: 'ATM',
+    collections: [
+      {
+        id: 'spray',
+        name: 'Sơn phun thông dụng',
+        description: 'Bảng màu sơn xịt ATM + Hi-Temp',
+        load: () => import('./atm').then((m) => parseColors(m.atmSpray)),
+      },
+      {
+        id: 'fluorescent',
+        name: 'Sơn phản quang',
+        description: 'Fluorescent',
+        load: () => import('./atm').then((m) => parseColors(m.atmFluorescent)),
+      },
+      {
+        id: 'primer',
+        name: 'Sơn lót chống rỉ',
+        description: 'Anti-Rust Primer',
+        load: () => import('./atm').then((m) => parseColors(m.atmPrimer)),
+      },
+      {
+        id: 'motorcycle',
+        name: 'Sơn xe máy & nhũ',
+        description: 'Motorcycle Re-Spray, Gold, Candy',
+        load: () => import('./atm').then((m) => parseColors(m.atmMotorcycle)),
+      },
+    ],
+  },
+  {
     id: 'bach-tuyet',
     name: 'Bạch Tuyết',
     collections: [
