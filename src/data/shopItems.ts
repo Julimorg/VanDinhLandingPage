@@ -2,6 +2,7 @@ import type { CatalogVariant } from '@/data/catalog';
 import { loadCatalogKeys } from '@/data/catalog';
 import type { BrandKind, EditionId, GroupId, IconKey, Product } from '@/interface/product';
 
+import { getBrand } from './brands';
 import { getCategory } from './groups';
 import { products } from './products';
 
@@ -13,8 +14,14 @@ export interface ShopItem {
   group: GroupId;
   categoryId: string;
   categoryName: string;
+  /** 'Loại / Phân nhóm' gốc trong danh mục của cửa hàng */
+  type: string;
   name: string;
   variants: CatalogVariant[];
+  /** Nhóm kích cỡ: nho | vua | lon | rat-lon */
+  bands: string[];
+  /** Chuỗi tìm kiếm đã bỏ dấu */
+  hay: string;
   icon: IconKey;
   /** Có trang chi tiết riêng (sản phẩm viết tay) */
   href?: string;
@@ -77,13 +84,49 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+export const SIZE_BANDS = [
+  { id: 'nho', name: 'Nhỏ (≤ 1 lít/kg)' },
+  { id: 'vua', name: 'Vừa (2 – 5 lít/kg)' },
+  { id: 'lon', name: 'Lớn (6 – 20 lít/kg)' },
+  { id: 'rat-lon', name: 'Rất lớn (> 20 lít/kg)' },
+];
+
+/** '5L', 'Bộ 1KG', '0.8LIT', '750ml' → nhóm kích cỡ theo lít/kg. */
+function bandOf(size: string): string | undefined {
+  const m = size.match(/(\d+(?:[.,]\d+)?)\s*(ml|lit|lít|l|kg|g)\b/i);
+  if (!m) return undefined;
+  let n = parseFloat(m[1].replace(',', '.'));
+  const u = m[2].toLowerCase();
+  if (u === 'ml' || u === 'g') n /= 1000;
+  if (n <= 1) return 'nho';
+  if (n <= 5) return 'vua';
+  if (n <= 20) return 'lon';
+  return 'rat-lon';
+}
+
+const bandsOf = (variants: CatalogVariant[]) => [
+  ...new Set(variants.flatMap((v) => v.sizes.map(bandOf)).filter((b): b is string => !!b)),
+];
+
+const hayOf = (...parts: (string | undefined)[]) =>
+  parts
+    .filter(Boolean)
+    .join(' ')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/đ/g, 'd')
+    .toLowerCase();
+
 const fromProduct = (p: Product): ShopItem => ({
   id: p.id,
   group: p.group,
   categoryId: p.categoryId,
   categoryName: getCategory(p.categoryId)?.name ?? '',
+  type: getCategory(p.categoryId)?.name ?? '',
   name: p.name,
   variants: [{ label: '', sizes: p.packaging }],
+  bands: [],
+  hay: hayOf(p.name, p.short, getCategory(p.categoryId)?.name),
   icon: p.icon,
   href: p.group === 'heo-dat' ? `/heo-dat/san-pham/${p.id}` : `/san-pham/${p.id}`,
   blurb: p.short,
@@ -133,8 +176,17 @@ export function loadShopItems(edition: EditionId): Promise<ShopItem[]> {
             group: piggy ? 'heo-dat' : 'son-nuoc',
             categoryId: pg.id,
             categoryName: pg.name,
+            type: g.type,
             name: it.name,
             variants: it.variants,
+            bands: bandsOf(it.variants),
+            hay: hayOf(
+              it.name,
+              g.type,
+              pg.name,
+              brandId && getBrand(brandId)?.name,
+              ...it.variants.map((v) => v.label),
+            ),
             icon: pg.icon,
             blurb: g.type,
           };

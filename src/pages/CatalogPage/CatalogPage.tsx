@@ -36,6 +36,7 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
   const edition = piggy ? 'piggy' : 'main';
   const { items: all, loading } = useShopItems(edition);
   const [category, setCategory] = useState('all');
+  const [type, setType] = useState('all');
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(PAGE);
 
@@ -56,7 +57,13 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
     () => own.filter((i) => !q || normalize(`${i.name} ${i.categoryName}`).includes(q)),
     [own, q],
   );
-  const items = category === 'all' ? base : base.filter((i) => i.categoryId === category);
+  const inCat = category === 'all' ? base : base.filter((i) => i.categoryId === category);
+  const types = useMemo(() => {
+    const m = new Map<string, number>();
+    inCat.forEach((i) => m.set(i.type, (m.get(i.type) ?? 0) + 1));
+    return [...m].sort((a, b) => b[1] - a[1]);
+  }, [inCat]);
+  const items = type === 'all' ? inCat : inCat.filter((i) => i.type === type);
   const cats = useMemo(() => {
     const m = new Map<string, { name: string; n: number }>();
     base.forEach((i) =>
@@ -178,6 +185,7 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
                   color={category === 'all' ? 'primary' : 'default'}
                   onClick={() => {
                     setCategory('all');
+                    setType('all');
                     setLimit(PAGE);
                   }}
                 />
@@ -188,11 +196,39 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
                     color={category === id ? 'primary' : 'default'}
                     onClick={() => {
                       setCategory(id);
+                      setType('all');
                       setLimit(PAGE);
                     }}
                   />
                 ))}
               </div>
+              {types.length > 1 && (
+                <div className="border-line flex flex-wrap items-center gap-2 border-t pt-3">
+                  <span className="text-ink/50 text-xs font-bold tracking-widest uppercase">
+                    Phân nhóm
+                  </span>
+                  <Chip
+                    size="small"
+                    variant="outlined"
+                    label="Tất cả"
+                    color={type === 'all' ? 'primary' : 'default'}
+                    onClick={() => setType('all')}
+                  />
+                  {types.map(([t, n]) => (
+                    <Chip
+                      key={t}
+                      size="small"
+                      variant="outlined"
+                      label={`${t} (${n})`}
+                      color={type === t ? 'primary' : 'default'}
+                      onClick={() => {
+                        setType(t);
+                        setLimit(PAGE);
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
             {loading ? (
               <ShopSkeleton />
