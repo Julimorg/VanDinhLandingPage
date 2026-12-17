@@ -70,8 +70,18 @@ const PAINT_BUCKETS: Bucket[] = [
 const PIGGY_BUCKETS: Bucket[] = [
   { id: 'nhu', name: 'Nhũ', icon: 'sparkle', test: /nhũ|nhủ/i },
   { id: 'xang', name: 'Xăng', icon: 'solvent', test: /xăng/i },
+  { id: 'co-ve', name: 'Cọ vẽ mi – mắt', icon: 'brush', test: /cọ/i },
+  { id: 'bot-chu', name: 'Bột chu', icon: 'glitter', test: /bột chu|bột phủ/i },
+  { id: 'mau-pha', name: 'Màu Exel & tinh màu', icon: 'palette', test: /exel|tinh màu/i },
   { id: 'phu-bong', name: 'Chất phủ bóng', icon: 'gloss', test: /./ },
 ];
+
+const TOOLS_BUCKET: Bucket = {
+  id: 'dung-cu-son',
+  name: getCategory('dung-cu-son')?.name ?? 'Dụng cụ sơn',
+  icon: 'brush',
+  test: /./,
+};
 
 const bucketOf = (list: Bucket[], type: string) => list.find((b) => b.test.test(type)) ?? list[0];
 
@@ -156,24 +166,24 @@ export function loadShopItems(edition: EditionId): Promise<ShopItem[]> {
     const handwritten = products
       .filter((p) => (piggy ? p.group === 'heo-dat' : p.group === 'vat-tu'))
       .map(fromProduct);
-    const files = await loadCatalogKeys(piggy ? ['piggy-'] : ['paint-', 'putty-']);
+    const files = await loadCatalogKeys(piggy ? ['piggy-'] : ['paint-', 'putty-', 'tools-']);
     const catalog: ShopItem[] = files.flatMap(({ key, groups }) => {
       const [kindRaw, ...rest] = key.split('-');
-      const brandId = piggy
-        ? undefined
-        : rest.join('-') === 'khac'
-          ? 'bot-tret-khac'
-          : rest.join('-');
+      const tools = kindRaw === 'tools';
+      const brandId =
+        piggy || tools ? undefined : rest.join('-') === 'khac' ? 'bot-tret-khac' : rest.join('-');
       const buckets = piggy ? PIGGY_BUCKETS : PAINT_BUCKETS;
       return groups.flatMap((g) =>
         g.items.map((it): ShopItem => {
-          let pg = bucketOf(buckets, kindRaw === 'putty' ? 'bột trét' : g.type);
-          if (pg.id === 'khac') pg = bucketOf(buckets, it.name);
+          let pg = tools
+            ? TOOLS_BUCKET
+            : bucketOf(buckets, kindRaw === 'putty' ? 'bột trét' : g.type);
+          if (!tools && pg.id === 'khac') pg = bucketOf(buckets, it.name);
           return {
             id: `${key}-${slug(it.name)}`,
             brandId,
-            kind: piggy ? undefined : (kindRaw as BrandKind),
-            group: piggy ? 'heo-dat' : 'son-nuoc',
+            kind: piggy || tools ? undefined : (kindRaw as BrandKind),
+            group: piggy ? 'heo-dat' : tools ? 'vat-tu' : 'son-nuoc',
             categoryId: pg.id,
             categoryName: pg.name,
             type: g.type,
