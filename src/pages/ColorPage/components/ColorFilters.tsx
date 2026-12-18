@@ -5,10 +5,11 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
 
-import { colorBrands, getColorBrand } from '@/data/colors';
+import type { ColorBrand } from '@/interface/product';
 import { HUE_GROUPS, type HueGroup } from '@/utils/color';
 
 interface Props {
+  brands: ColorBrand[];
   brand: string;
   collection: string;
   hue: HueGroup | 'all';
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export default function ColorFilters({
+  brands,
   brand,
   collection,
   hue,
@@ -29,39 +31,21 @@ export default function ColorFilters({
   onHue,
   onQuery,
 }: Props) {
-  const b = getColorBrand(brand);
+  const b = brands.find((x) => x.id === brand);
   return (
-    <div className="border-line bg-paper mb-8 space-y-5 rounded-2xl border p-4 md:p-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <Tabs
-          value={brand}
-          onChange={(_, v: string) => onBrand(v)}
-          variant="scrollable"
-          scrollButtons="auto"
-          allowScrollButtonsMobile
-          sx={{ '& .MuiTab-root': { fontWeight: 700, fontSize: 16 } }}
-        >
-          {colorBrands.map((x) => (
-            <Tab key={x.id} value={x.id} label={x.name} />
-          ))}
-        </Tabs>
-        <TextField
-          size="small"
-          placeholder="Tìm theo mã hoặc tên màu..."
-          value={query}
-          onChange={(e) => onQuery(e.target.value)}
-          sx={{ maxWidth: { lg: 300 } }}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon />
-                </InputAdornment>
-              ),
-            },
-          }}
-        />
-      </div>
+    <div className="space-y-4">
+      <Tabs
+        value={brand}
+        onChange={(_, v: string) => onBrand(v)}
+        variant="scrollable"
+        scrollButtons="auto"
+        allowScrollButtonsMobile
+        sx={{ '& .MuiTab-root': { fontWeight: 700, fontSize: 15, minHeight: 44 } }}
+      >
+        {brands.map((x) => (
+          <Tab key={x.id} value={x.id} label={x.name} />
+        ))}
+      </Tabs>
       {b && b.collections.length > 1 && (
         <div className="flex flex-wrap gap-2">
           {b.collections.map((c) => (
@@ -74,26 +58,46 @@ export default function ColorFilters({
           ))}
         </div>
       )}
-      <div className="border-line flex flex-wrap items-center gap-2 border-t pt-4">
+      <TextField
+        size="small"
+        fullWidth
+        placeholder="Tìm theo mã hoặc tên màu..."
+        value={query}
+        onChange={(e) => onQuery(e.target.value)}
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            ),
+          },
+        }}
+      />
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
         <Chip
-          label="Tất cả màu"
+          label="Tất cả"
+          size="small"
           color={hue === 'all' ? 'primary' : 'default'}
           variant={hue === 'all' ? 'filled' : 'outlined'}
           onClick={() => onHue('all')}
+          sx={{ flexShrink: 0 }}
         />
         {HUE_GROUPS.map((h) => (
           <Chip
             key={h.id}
+            size="small"
             label={h.label}
             color={hue === h.id ? 'primary' : 'default'}
             variant={hue === h.id ? 'filled' : 'outlined'}
             avatar={
               <span
-                className="border-ink/20 !ml-1 !h-4 !w-4 rounded-full border"
+                className="border-ink/20 !ml-1 !h-3.5 !w-3.5 rounded-full border"
                 style={{ background: h.swatch }}
               />
             }
             onClick={() => onHue(h.id)}
+            sx={{ flexShrink: 0 }}
           />
         ))}
       </div>

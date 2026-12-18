@@ -95,9 +95,13 @@ export interface ColorCollection {
   load: () => Promise<PaintColor[]>;
 }
 
+/** wall = sơn nước / sơn tường; iron = sơn sắt – sơn dầu */
+export type ColorSurface = 'wall' | 'iron';
+
 export interface ColorBrand {
   id: string;
   name: string;
+  surface: ColorSurface;
   source?: { label: string; url: string };
   collections: ColorCollection[];
 }

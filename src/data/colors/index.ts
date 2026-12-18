@@ -9,6 +9,7 @@ export const colorBrands: ColorBrand[] = [
   {
     id: 'mykolor',
     name: 'MyKolor',
+    surface: 'wall',
     source: { label: 'mykolor.com', url: 'https://mykolor.com/danh-sach-bang-mau/' },
     collections: [
       {
@@ -40,6 +41,7 @@ export const colorBrands: ColorBrand[] = [
   {
     id: 'jotun',
     name: 'Jotun',
+    surface: 'wall',
     source: {
       label: 'jotun.com',
       url: 'https://www.jotun.com/vn-en/decorative/interior/colours/colourcards/our-most-beautiful-colours',
@@ -56,6 +58,7 @@ export const colorBrands: ColorBrand[] = [
   {
     id: 'atm',
     name: 'ATM',
+    surface: 'iron',
     collections: [
       {
         id: 'spray',
@@ -86,11 +89,69 @@ export const colorBrands: ColorBrand[] = [
   {
     id: 'bach-tuyet',
     name: 'Bạch Tuyết',
+    surface: 'iron',
     collections: [
-      // TODO: bổ sung bảng màu Bạch Tuyết (file 'mã|tên|hex') khi có catalogue.
+      {
+        id: 'oil',
+        name: 'Sơn dầu Alkyd',
+        description: 'Bảng màu sơn dầu',
+        load: () => import('./bachtuyet').then((m) => parseColors(m.bachTuyetOil)),
+      },
+      {
+        id: 'rust',
+        name: 'Chống rỉ (sét)',
+        description: 'Sơn chống rỉ & lót',
+        load: () => import('./bachtuyet').then((m) => parseColors(m.bachTuyetRust)),
+      },
+    ],
+  },
+  {
+    id: 'cau-vong',
+    name: 'Cầu Vòng',
+    surface: 'iron',
+    collections: [
       {
         id: 'catalogue',
-        name: 'Bảng màu Bạch Tuyết',
+        name: 'Bảng màu Cầu Vòng',
+        description: 'Đang cập nhật',
+        load: () => Promise.resolve([]),
+      },
+    ],
+  },
+  {
+    id: 'dulux',
+    name: 'Dulux',
+    surface: 'wall',
+    collections: [
+      {
+        id: 'catalogue',
+        name: 'Bảng màu Dulux',
+        description: 'Đang cập nhật',
+        load: () => Promise.resolve([]),
+      },
+    ],
+  },
+  {
+    id: 'maxilite',
+    name: 'Maxilite',
+    surface: 'wall',
+    collections: [
+      {
+        id: 'catalogue',
+        name: 'Bảng màu Maxilite',
+        description: 'Đang cập nhật',
+        load: () => Promise.resolve([]),
+      },
+    ],
+  },
+  {
+    id: 'expo',
+    name: 'Expo',
+    surface: 'wall',
+    collections: [
+      {
+        id: 'catalogue',
+        name: 'Bảng màu Expo',
         description: 'Đang cập nhật',
         load: () => Promise.resolve([]),
       },
