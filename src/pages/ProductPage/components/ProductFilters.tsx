@@ -31,6 +31,7 @@ interface Props {
   filters: FilterState;
   total: number;
   showBrands: boolean;
+  showColors?: boolean;
   onChange: (next: Partial<FilterState>) => void;
   onReset: () => void;
   children?: React.ReactNode;
@@ -41,6 +42,7 @@ const LABEL: Record<FacetKey, string> = {
   types: 'Loại',
   brands: 'Hãng',
   bands: 'Quy cách',
+  colors: 'Màu',
 };
 
 export default function ProductFilters({
@@ -48,6 +50,7 @@ export default function ProductFilters({
   filters,
   total,
   showBrands,
+  showColors,
   onChange,
   onReset,
   children,
@@ -61,13 +64,19 @@ export default function ProductFilters({
   const nameOf = (key: FacetKey, id: string) =>
     facet(items, { ...filters, [key]: [] }, key).find((o) => o.id === id)?.name ?? id;
   const chips = (Object.keys(LABEL) as FacetKey[]).flatMap((k) =>
-    k === 'brands' && !showBrands
+    (k === 'brands' && !showBrands) || (k === 'colors' && !showColors)
       ? []
       : filters[k].map((id) => ({ k, id, label: `${LABEL[k]}: ${nameOf(k, id)}` })),
   );
 
   const panel = (
-    <FilterPanel items={items} filters={filters} showBrands={showBrands} onChange={onChange} />
+    <FilterPanel
+      items={items}
+      filters={filters}
+      showBrands={showBrands}
+      showColors={showColors}
+      onChange={onChange}
+    />
   );
 
   return (
@@ -94,7 +103,7 @@ export default function ProductFilters({
             <Tabs
               value={filters.group}
               onChange={(_, v: string) =>
-                onChange({ group: v, cats: [], types: [], brands: [], bands: [] })
+                onChange({ group: v, cats: [], types: [], brands: [], bands: [], colors: [] })
               }
               variant="scrollable"
               scrollButtons="auto"

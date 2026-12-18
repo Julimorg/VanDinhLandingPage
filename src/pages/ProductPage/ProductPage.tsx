@@ -36,7 +36,15 @@ export default function ProductPage() {
     setParams(writeFilters(params, next), { replace: true });
   const onReset = () =>
     setParams(
-      writeFilters(params, { q: '', cats: [], types: [], brands: [], bands: [], sort: 'default' }),
+      writeFilters(params, {
+        q: '',
+        cats: [],
+        types: [],
+        brands: [],
+        bands: [],
+        colors: [],
+        sort: 'default',
+      }),
       { replace: true },
     );
 
@@ -83,6 +91,7 @@ export default function ProductPage() {
           filters={filters}
           total={items.length}
           showBrands={showBrands}
+          showColors={isPiggy}
           onChange={onChange}
           onReset={onReset}
         >

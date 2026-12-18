@@ -1,7 +1,7 @@
 import { getBrand, isPopular } from '@/data/brands';
 import { type ShopItem, SIZE_BANDS } from '@/data/shopItems';
 
-export type FacetKey = 'cats' | 'types' | 'brands' | 'bands';
+export type FacetKey = 'cats' | 'types' | 'brands' | 'bands' | 'colors';
 export type SortKey = 'default' | 'name' | 'variants';
 
 export interface FilterState {
@@ -12,6 +12,7 @@ export interface FilterState {
   types: string[];
   brands: string[];
   bands: string[];
+  colors: string[];
 }
 
 export interface FacetOption {
@@ -21,6 +22,21 @@ export interface FacetOption {
 }
 
 const list = (v: string | null) => (v ? v.split(',').filter(Boolean) : []);
+
+/** Màu hiển thị chấm tròn trong bộ lọc màu (heo đất). */
+export const COLOR_HEX: Record<string, string> = {
+  Đỏ: '#d62839',
+  Hồng: '#f06292',
+  Tím: '#8e44ad',
+  Vàng: '#f5c518',
+  'Vàng chanh': '#d4e21f',
+  'Vàng lợt': '#f8e9a1',
+  'Xanh lá': '#2e9e57',
+  'Xanh dương': '#1e6fd9',
+  Cam: '#f57c00',
+  Đen: '#111111',
+  Trắng: '#f4f1ea',
+};
 
 export const normalize = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
@@ -34,6 +50,7 @@ export function parseFilters(p: URLSearchParams): FilterState {
     types: list(p.get('type')),
     brands: list(p.get('brand')),
     bands: list(p.get('size')),
+    colors: list(p.get('color')),
   };
 }
 
@@ -42,6 +59,7 @@ const PARAM: Record<FacetKey, string> = {
   types: 'type',
   brands: 'brand',
   bands: 'size',
+  colors: 'color',
 };
 
 export function writeFilters(prev: URLSearchParams, next: Partial<FilterState>) {
@@ -64,6 +82,7 @@ function facetValues(it: ShopItem, key: FacetKey): (string | undefined)[] {
   if (key === 'cats') return [it.categoryId];
   if (key === 'types') return [it.type];
   if (key === 'brands') return [it.brandId];
+  if (key === 'colors') return it.colors;
   return it.bands;
 }
 
@@ -72,7 +91,7 @@ export function matches(it: ShopItem, f: FilterState, skip?: FacetKey) {
   if (f.group !== 'all' && it.group !== f.group) return false;
   const t = tokens(f.q);
   if (t.length && !t.every((w) => it.hay.includes(w))) return false;
-  return (['cats', 'types', 'brands', 'bands'] as FacetKey[]).every((k) => {
+  return (['cats', 'types', 'brands', 'bands', 'colors'] as FacetKey[]).every((k) => {
     if (k === skip || !f[k].length) return true;
     return facetValues(it, k).some((v) => v && f[k].includes(v));
   });
@@ -92,7 +111,9 @@ export function facet(items: ShopItem[], f: FilterState, key: FacetKey): FacetOp
             ? it.type
             : key === 'brands'
               ? (getBrand(v)?.name ?? (v === 'bot-tret-khac' ? 'Bột trét hãng khác' : v))
-              : (SIZE_BANDS.find((b) => b.id === v)?.name ?? v);
+              : key === 'colors'
+                ? v
+                : (SIZE_BANDS.find((b) => b.id === v)?.name ?? v);
       const o = m.get(v) ?? { id: v, name, count: 0 };
       o.count++;
       m.set(v, o);
@@ -130,4 +151,4 @@ export function sortItems(items: ShopItem[], sort: SortKey) {
 }
 
 export const activeCount = (f: FilterState) =>
-  f.cats.length + f.types.length + f.brands.length + f.bands.length;
+  f.cats.length + f.types.length + f.brands.length + f.bands.length + f.colors.length;

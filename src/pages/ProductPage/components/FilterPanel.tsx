@@ -3,7 +3,13 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import { useState } from 'react';
 
 import type { ShopItem } from '@/data/shopItems';
-import { facet, type FacetKey, type FacetOption, type FilterState } from '@/utils/shopFilter';
+import {
+  COLOR_HEX,
+  facet,
+  type FacetKey,
+  type FacetOption,
+  type FilterState,
+} from '@/utils/shopFilter';
 
 const SHOW = 6;
 
@@ -14,9 +20,10 @@ interface SectionProps {
   selected: string[];
   onToggle: (id: string) => void;
   onClear: () => void;
+  swatches?: boolean;
 }
 
-function Section({ title, hint, options, selected, onToggle, onClear }: SectionProps) {
+function Section({ title, hint, options, selected, onToggle, onClear, swatches }: SectionProps) {
   const [open, setOpen] = useState(false);
   if (!options.length) return null;
   // luôn hiện các mục đang chọn ở đầu danh sách thu gọn
@@ -52,7 +59,15 @@ function Section({ title, hint, options, selected, onToggle, onClear }: SectionP
             }
             label={
               <span className="flex items-baseline justify-between gap-3 py-1 text-sm leading-snug">
-                <span className={o.count === 0 ? 'text-ink/40' : ''}>{o.name}</span>
+                <span className={`flex items-center gap-2 ${o.count === 0 ? 'text-ink/40' : ''}`}>
+                  {swatches && (
+                    <span
+                      className="border-line size-4 shrink-0 rounded-full border"
+                      style={{ background: COLOR_HEX[o.name] ?? '#ddd' }}
+                    />
+                  )}
+                  {o.name}
+                </span>
                 <span className="text-ink/45 shrink-0 text-xs">{o.count}</span>
               </span>
             }
@@ -76,17 +91,18 @@ interface Props {
   items: ShopItem[];
   filters: FilterState;
   showBrands: boolean;
+  showColors?: boolean;
   onChange: (next: Partial<FilterState>) => void;
 }
 
 /** Bộ lọc nhiều nhóm: số lượng cập nhật theo các bộ lọc còn lại, chọn được nhiều mục mỗi nhóm. */
-export default function FilterPanel({ items, filters, showBrands, onChange }: Props) {
+export default function FilterPanel({ items, filters, showBrands, showColors, onChange }: Props) {
   const toggle = (key: FacetKey) => (id: string) => {
     const cur = filters[key];
     onChange({ [key]: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
   };
   const clear = (key: FacetKey) => () => onChange({ [key]: [] });
-  const sec = (key: FacetKey, title: string, hint?: string) => (
+  const sec = (key: FacetKey, title: string, hint?: string, swatches?: boolean) => (
     <Section
       title={title}
       hint={hint}
@@ -94,11 +110,13 @@ export default function FilterPanel({ items, filters, showBrands, onChange }: Pr
       selected={filters[key]}
       onToggle={toggle(key)}
       onClear={clear(key)}
+      swatches={swatches}
     />
   );
   return (
     <div>
       {sec('cats', 'Nhóm sản phẩm')}
+      {showColors && sec('colors', 'Màu sắc', 'Màu Exel, tinh màu nước, bột chu…', true)}
       {sec('types', 'Loại / Phân nhóm', 'Phân loại chi tiết theo danh mục của cửa hàng')}
       {showBrands && sec('brands', 'Hãng')}
       {sec('bands', 'Quy cách')}

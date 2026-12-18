@@ -20,6 +20,8 @@ export interface ShopItem {
   variants: CatalogVariant[];
   /** Nhóm kích cỡ: nho | vua | lon | rat-lon */
   bands: string[];
+  /** Màu sắc (từ nhãn phiên bản) – dùng cho bộ lọc heo đất */
+  colors: string[];
   /** Chuỗi tìm kiếm đã bỏ dấu */
   hay: string;
   icon: IconKey;
@@ -69,12 +71,39 @@ const PAINT_BUCKETS: Bucket[] = [
 
 const PIGGY_BUCKETS: Bucket[] = [
   { id: 'nhu', name: 'Nhũ', icon: 'sparkle', test: /nhũ|nhủ/i },
-  { id: 'xang', name: 'Xăng', icon: 'solvent', test: /xăng/i },
-  { id: 'co-ve', name: 'Cọ vẽ mi – mắt', icon: 'brush', test: /cọ/i },
+  {
+    id: 'mau-pha',
+    name: 'Màu pha (Kamai, Exel, tinh màu)',
+    icon: 'palette',
+    test: /kamai|exel|tinh màu/i,
+  },
   { id: 'bot-chu', name: 'Bột chu', icon: 'glitter', test: /bột chu|bột phủ/i },
-  { id: 'mau-pha', name: 'Màu Exel & tinh màu', icon: 'palette', test: /exel|tinh màu/i },
-  { id: 'phu-bong', name: 'Chất phủ bóng', icon: 'gloss', test: /./ },
+  { id: 'kim-tuyen', name: 'Kim tuyến', icon: 'glitter', test: /kim tuyến/i },
+  { id: 'xang', name: 'Xăng & dung môi', icon: 'solvent', test: /xăng/i },
+  { id: 'keo', name: 'Keo tìm & keo dán', icon: 'glue', test: /keo/i },
+  { id: 'dung-cu', name: 'Cọ & dụng cụ vẽ', icon: 'brush', test: /cọ|bút|dụng cụ/i },
+  { id: 'phu-bong', name: 'Chất phủ bóng (PU, NC)', icon: 'gloss', test: /./ },
 ];
+
+/** Danh mục sản phẩm viết tay → nhóm heo đất thống nhất (tránh trùng nhóm với danh mục hãng). */
+const PIGGY_FROM_CATEGORY: Record<string, string> = {
+  'mau-nhu': 'nhu',
+  kamai: 'mau-pha',
+  'kim-tuyen': 'kim-tuyen',
+  'dung-moi': 'xang',
+  'bong-phu': 'phu-bong',
+  'keo-ket-dinh': 'keo',
+  'dung-cu-ve': 'dung-cu',
+};
+
+/** Tên màu gọn từ nhãn phiên bản: "Xanh Dương (đậm)" → "Xanh dương". */
+const colorOf = (label: string) => {
+  const c = label
+    .replace(/\(.*?\)/g, '')
+    .trim()
+    .toLowerCase();
+  return c ? c.charAt(0).toUpperCase() + c.slice(1) : '';
+};
 
 const TOOLS_BUCKET: Bucket = {
   id: 'dung-cu-son',
@@ -127,11 +156,20 @@ const hayOf = (...parts: (string | undefined)[]) =>
     .replace(/đ/g, 'd')
     .toLowerCase();
 
-const fromProduct = (p: Product): ShopItem => ({
+const fromProduct = (p: Product): ShopItem => {
+  const pb =
+    p.group === 'heo-dat'
+      ? PIGGY_BUCKETS.find((b) => b.id === PIGGY_FROM_CATEGORY[p.categoryId])
+      : undefined;
+  return buildHandwritten(p, pb);
+};
+
+const buildHandwritten = (p: Product, pb?: Bucket): ShopItem => ({
   id: p.id,
   group: p.group,
-  categoryId: p.categoryId,
-  categoryName: getCategory(p.categoryId)?.name ?? '',
+  categoryId: pb?.id ?? p.categoryId,
+  categoryName: pb?.name ?? getCategory(p.categoryId)?.name ?? '',
+  colors: [],
   type: getCategory(p.categoryId)?.name ?? '',
   name: p.name,
   variants: [{ label: '', sizes: p.packaging }],
@@ -190,6 +228,9 @@ export function loadShopItems(edition: EditionId): Promise<ShopItem[]> {
             name: it.name,
             variants: it.variants,
             bands: bandsOf(it.variants),
+            colors: piggy
+              ? [...new Set(it.variants.map((v) => colorOf(v.label)).filter(Boolean))]
+              : [],
             hay: hayOf(
               it.name,
               g.type,
@@ -203,6 +244,11 @@ export function loadShopItems(edition: EditionId): Promise<ShopItem[]> {
         }),
       );
     });
+    if (piggy) {
+      // Heo đất: xếp theo nhóm hàng (nhũ → màu → bóng…) cho dễ tìm
+      const order = (i: ShopItem) => PIGGY_BUCKETS.findIndex((b) => b.id === i.categoryId);
+      return [...catalog, ...handwritten].sort((a, b) => order(a) - order(b));
+    }
     return [...interleave(catalog), ...handwritten];
   })();
   return cache[edition]!;
