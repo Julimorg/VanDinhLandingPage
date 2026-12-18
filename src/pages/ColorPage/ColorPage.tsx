@@ -19,7 +19,7 @@ import { askShopOnZalo } from '@/utils/inquiry';
 import ColorFilters from './components/ColorFilters';
 import ColorGrid from './components/ColorGrid';
 import ColorStage from './components/ColorStage';
-import { type ColorScene, PARTS, type SurfaceId } from './scene/parts';
+import { type ColorScene, PARTS, type SceneId, type SurfaceId } from './scene/parts';
 
 const normalize = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
@@ -29,11 +29,13 @@ const SURFACES: { id: SurfaceId; title: string; sub: string }[] = [
   { id: 'iron', title: 'Sơn sắt – sơn dầu', sub: 'Bạch Tuyết · ATM · Cầu Vòng' },
 ];
 
-const defaults = (s: SurfaceId) => Object.fromEntries(PARTS[s].map((p) => [p.id, p.color]));
+const defaults = (s: SceneId) => Object.fromEntries(PARTS[s].map((p) => [p.id, p.color]));
 
 export default function ColorPage() {
   const [params, setParams] = useSearchParams();
   const surface: SurfaceId = params.get('type') === 'iron' ? 'iron' : 'wall';
+  const scene: SceneId =
+    surface === 'iron' ? 'iron' : params.get('view') === 'room' ? 'room' : 'house';
   const brands = useMemo(() => colorBrands.filter((b) => b.surface === surface), [surface]);
   const brand = brands.find((b) => b.id === params.get('brand')) ?? brands[0];
   const collection =
@@ -42,13 +44,15 @@ export default function ColorPage() {
   const query = params.get('q') ?? '';
 
   // Màu đã sơn từng phần (giữ nguyên khi chuyển qua lại giữa hai loại)
-  const [paint, setPaint] = useState<Record<SurfaceId, Record<string, string>>>({
-    wall: defaults('wall'),
+  const [paint, setPaint] = useState<Record<SceneId, Record<string, string>>>({
+    house: defaults('house'),
+    room: defaults('room'),
     iron: defaults('iron'),
   });
   const [labels, setLabels] = useState<Record<string, string>>({});
-  const [activePart, setActivePart] = useState<Record<SurfaceId, string>>({
-    wall: 'wall',
+  const [activePart, setActivePart] = useState<Record<SceneId, string>>({
+    house: 'wall',
+    room: 'wall',
     iron: 'gate',
   });
   const [glossy, setGlossy] = useState(true);
@@ -83,37 +87,35 @@ export default function ColorPage() {
     );
   }, [colors, hue, query, hueOf]);
 
-  const part = activePart[surface];
-  const parts = PARTS[surface];
+  const part = activePart[scene];
+  const parts = PARTS[scene];
 
   const apply = (hex: string, label: string) => {
-    setPaint((p) => ({ ...p, [surface]: { ...p[surface], [part]: hex } }));
-    setLabels((l) => ({ ...l, [`${surface}.${part}`]: label }));
+    setPaint((p) => ({ ...p, [scene]: { ...p[scene], [part]: hex } }));
+    setLabels((l) => ({ ...l, [`${scene}.${part}`]: label }));
     sceneRef.current?.setColor(part, hex);
   };
   const onSelect = (c: PaintColor) => apply(c.hex, `${brand.name} ${c.code} – ${c.name}`);
 
   const reset = () => {
-    const d = defaults(surface);
-    setPaint((p) => ({ ...p, [surface]: d }));
+    const d = defaults(scene);
+    setPaint((p) => ({ ...p, [scene]: d }));
     setLabels((l) =>
-      Object.fromEntries(Object.entries(l).filter(([k]) => !k.startsWith(`${surface}.`))),
+      Object.fromEntries(Object.entries(l).filter(([k]) => !k.startsWith(`${scene}.`))),
     );
     Object.entries(d).forEach(([p, hex]) => sceneRef.current?.setColor(p, hex));
   };
 
   const summary = parts
-    .filter((p) => labels[`${surface}.${p.id}`])
-    .map(
-      (p) => `${p.label}: ${labels[`${surface}.${p.id}`]} (${paint[surface][p.id].toUpperCase()})`,
-    );
+    .filter((p) => labels[`${scene}.${p.id}`])
+    .map((p) => `${p.label}: ${labels[`${scene}.${p.id}`]} (${paint[scene][p.id].toUpperCase()})`);
 
   const save = () => {
     const url = sceneRef.current?.capture();
     if (!url) return;
     const a = document.createElement('a');
     a.href = url;
-    a.download = `thu-mau-${surface}.png`;
+    a.download = `thu-mau-${scene}.png`;
     a.click();
   };
 
@@ -142,6 +144,7 @@ export default function ColorPage() {
                   collection: '',
                   hue: '',
                   q: '',
+                  view: '',
                 })
               }
               className={`rounded-2xl border p-4 text-left transition md:p-5 ${surface === s.id ? 'bg-ink text-paper border-ink shadow-lg' : 'border-line bg-paper hover:border-ink'}`}
@@ -162,11 +165,11 @@ export default function ColorPage() {
           <div className="bg-paper sticky top-14 z-20 -mx-4 min-w-0 px-4 pb-3 md:top-20 md:-mx-8 md:px-8 lg:mx-0 lg:px-0 lg:pb-0">
             <div className="border-line from-cream to-line overflow-hidden rounded-3xl border bg-linear-to-b">
               <ColorStage
-                surface={surface}
-                colors={paint[surface]}
+                scene={scene}
+                colors={paint[scene]}
                 active={part}
                 glossy={glossy}
-                onPick={(p) => setActivePart((a) => ({ ...a, [surface]: p }))}
+                onPick={(p) => setActivePart((a) => ({ ...a, [scene]: p }))}
                 sceneRef={sceneRef}
                 className="h-[30svh] min-h-[220px] sm:h-[44svh] lg:h-[calc(100svh-17rem)] lg:min-h-[420px]"
               />
@@ -177,19 +180,32 @@ export default function ColorPage() {
                 <button
                   key={p.id}
                   type="button"
-                  onClick={() => setActivePart((a) => ({ ...a, [surface]: p.id }))}
+                  onClick={() => setActivePart((a) => ({ ...a, [scene]: p.id }))}
                   aria-pressed={part === p.id}
                   className={`flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm font-semibold transition ${part === p.id ? 'bg-ink text-paper border-ink' : 'border-line bg-paper hover:border-ink'}`}
                 >
                   <span
                     className="border-ink/20 size-5 rounded-full border"
-                    style={{ background: paint[surface][p.id] }}
+                    style={{ background: paint[scene][p.id] }}
                   />
                   {p.label}
                 </button>
               ))}
             </div>
             <div className="mt-2 flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible [&>*]:shrink-0">
+              {surface === 'wall' && (
+                <ToggleButtonGroup
+                  size="small"
+                  exclusive
+                  value={scene}
+                  onChange={(_, v: string | null) =>
+                    v && update({ view: v === 'room' ? 'room' : '' })
+                  }
+                >
+                  <ToggleButton value="house">Ngoài trời</ToggleButton>
+                  <ToggleButton value="room">Trong nhà</ToggleButton>
+                </ToggleButtonGroup>
+              )}
               {surface === 'iron' && (
                 <ToggleButtonGroup
                   size="small"
@@ -205,7 +221,7 @@ export default function ColorPage() {
                 Màu tự chọn
                 <input
                   type="color"
-                  value={paint[surface][part]}
+                  value={paint[scene][part]}
                   onChange={(e) =>
                     apply(e.target.value, `Màu tự chọn ${e.target.value.toUpperCase()}`)
                   }
@@ -275,7 +291,7 @@ export default function ColorPage() {
                 key={`${key}-${hue}-${query}`}
                 colors={filtered}
                 onSelect={onSelect}
-                selectedHex={paint[surface][part]}
+                selectedHex={paint[scene][part]}
               />
             )}
           </div>

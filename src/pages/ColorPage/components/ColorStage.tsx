@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 
-import type { ColorScene, SurfaceId } from '../scene/parts';
+import type { ColorScene, SceneId } from '../scene/parts';
 
 interface Props {
-  surface: SurfaceId;
+  scene: SceneId;
   colors: Record<string, string>;
   active: string;
   glossy: boolean;
@@ -17,7 +17,7 @@ interface Props {
 
 /** Khung 3D: three.js chỉ được tải khi cần (chunk riêng cho từng cảnh). */
 export default function ColorStage({
-  surface,
+  scene: sceneId,
   colors,
   active,
   glossy,
@@ -38,11 +38,20 @@ export default function ColorStage({
     let cancelled = false;
     let scene: ColorScene | null = null;
     setState('loading');
-    const load = surface === 'wall' ? import('../scene/houseScene') : import('../scene/ironScene');
+    const load = {
+      house: () => import('../scene/houseScene'),
+      room: () => import('../scene/roomScene'),
+      iron: () => import('../scene/ironScene'),
+    }[sceneId]();
     load
       .then((m) => {
         if (cancelled) return;
-        const create = 'createHouseScene' in m ? m.createHouseScene : m.createIronScene;
+        const create =
+          'createHouseScene' in m
+            ? m.createHouseScene
+            : 'createRoomScene' in m
+              ? m.createRoomScene
+              : m.createIronScene;
         scene = create(el, {
           reducedMotion: prefersReducedMotion(),
           initial: latest.current.colors,
@@ -58,7 +67,7 @@ export default function ColorStage({
       scene?.dispose();
       sceneRef.current = null;
     };
-  }, [surface, sceneRef]);
+  }, [sceneId, sceneRef]);
 
   useEffect(() => {
     sceneRef.current?.setActive(active);
