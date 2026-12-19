@@ -1,13 +1,10 @@
 import ChatIcon from '@mui/icons-material/Chat';
 import PaletteIcon from '@mui/icons-material/Palette';
-import SearchIcon from '@mui/icons-material/Search';
 import StarIcon from '@mui/icons-material/Star';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
-import InputAdornment from '@mui/material/InputAdornment';
-import TextField from '@mui/material/TextField';
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import BrandLogo from '@/components/BrandLogo';
 import CTASection from '@/components/CTASection';
@@ -19,10 +16,17 @@ import { colorBrands } from '@/data/colors';
 import { useShopItems } from '@/hooks/useShopItems';
 import Seo from '@/seo/Seo';
 import { askShopOnZalo } from '@/utils/inquiry';
+import {
+  type FilterState,
+  matches,
+  parseFilters,
+  sortItems,
+  writeFilters,
+} from '@/utils/shopFilter';
+
+import ProductFilters from '../ProductPage/components/ProductFilters';
 
 const PAGE = 24;
-const normalize = (s: string) =>
-  s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
 
 const PERKS = [
   'Báo giá nhanh qua Zalo / điện thoại',
@@ -35,10 +39,24 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
   const { brandId = '' } = useParams();
   const edition = piggy ? 'piggy' : 'main';
   const { items: all, loading } = useShopItems(edition);
-  const [category, setCategory] = useState('all');
-  const [type, setType] = useState('all');
-  const [query, setQuery] = useState('');
-  const [limit, setLimit] = useState(PAGE);
+  const [params, setParams] = useSearchParams();
+  const filters = useMemo(() => parseFilters(params), [params]);
+  const [shown, setShown] = useState({ key: '', n: PAGE });
+  const onChange = (next: Partial<FilterState>) =>
+    setParams(writeFilters(params, next), { replace: true });
+  const onReset = () =>
+    setParams(
+      writeFilters(params, {
+        q: '',
+        cats: [],
+        types: [],
+        brands: [],
+        bands: [],
+        colors: [],
+        sort: 'default',
+      }),
+      { replace: true },
+    );
 
   const special = brandId === 'bot-tret-khac';
   const brand = getBrand(brandId);
@@ -52,25 +70,17 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
     () => (piggy ? all : all.filter((i) => i.brandId === brandId)),
     [all, piggy, brandId],
   );
-  const q = normalize(query.trim());
-  const base = useMemo(
-    () => own.filter((i) => !q || normalize(`${i.name} ${i.categoryName}`).includes(q)),
-    [own, q],
+  const items = useMemo(
+    () =>
+      sortItems(
+        own.filter((i) => matches(i, filters)),
+        filters.sort,
+      ),
+    [own, filters],
   );
-  const inCat = category === 'all' ? base : base.filter((i) => i.categoryId === category);
-  const types = useMemo(() => {
-    const m = new Map<string, number>();
-    inCat.forEach((i) => m.set(i.type, (m.get(i.type) ?? 0) + 1));
-    return [...m].sort((a, b) => b[1] - a[1]);
-  }, [inCat]);
-  const items = type === 'all' ? inCat : inCat.filter((i) => i.type === type);
-  const cats = useMemo(() => {
-    const m = new Map<string, { name: string; n: number }>();
-    base.forEach((i) =>
-      m.set(i.categoryId, { name: i.categoryName, n: (m.get(i.categoryId)?.n ?? 0) + 1 }),
-    );
-    return [...m];
-  }, [base]);
+  const cats = useMemo(() => new Set(own.map((i) => i.categoryId)), [own]);
+  const filterKey = params.toString();
+  const limit = shown.key === filterKey ? shown.n : PAGE;
   const visible = items.slice(0, limit);
   const colorBrand = colorBrands.find((c) => c.id === brandId);
   const popular = brand && (isPopular(brand, 'paint') || isPopular(brand, 'putty'));
@@ -112,7 +122,7 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
                 )}
                 <h2 className="text-xl font-black md:text-2xl">{title}</h2>
                 <p className="text-ink/60 text-sm">
-                  {loading ? '…' : `${own.length} mặt hàng · ${cats.length} nhóm sản phẩm`}
+                  {loading ? '…' : `${own.length} mặt hàng · ${cats.size} nhóm sản phẩm`}
                 </p>
               </div>
             </div>
@@ -159,97 +169,47 @@ export default function CatalogPage({ piggy = false }: { piggy?: boolean }) {
           </div>
         ) : (
           <>
-            <div className="mb-6 space-y-4">
-              <TextField
-                size="small"
-                placeholder={`Tìm trong ${title}...`}
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setLimit(PAGE);
-                }}
-                sx={{ width: { xs: '100%', md: 340 } }}
-                slotProps={{
-                  input: {
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <SearchIcon />
-                      </InputAdornment>
-                    ),
-                  },
-                }}
-              />
-              <div className="flex flex-wrap gap-2">
-                <Chip
-                  label="Tất cả"
-                  color={category === 'all' ? 'primary' : 'default'}
-                  onClick={() => {
-                    setCategory('all');
-                    setType('all');
-                    setLimit(PAGE);
-                  }}
-                />
-                {cats.map(([id, c]) => (
-                  <Chip
-                    key={id}
-                    label={`${c.name} (${c.n})`}
-                    color={category === id ? 'primary' : 'default'}
-                    onClick={() => {
-                      setCategory(id);
-                      setType('all');
-                      setLimit(PAGE);
-                    }}
-                  />
-                ))}
-              </div>
-              {types.length > 1 && (
-                <div className="border-line flex flex-wrap items-center gap-2 border-t pt-3">
-                  <span className="text-ink/50 text-xs font-bold tracking-widest uppercase">
-                    Phân nhóm
-                  </span>
-                  <Chip
-                    size="small"
-                    variant="outlined"
-                    label="Tất cả"
-                    color={type === 'all' ? 'primary' : 'default'}
-                    onClick={() => setType('all')}
-                  />
-                  {types.map(([t, n]) => (
-                    <Chip
-                      key={t}
-                      size="small"
-                      variant="outlined"
-                      label={`${t} (${n})`}
-                      color={type === t ? 'primary' : 'default'}
-                      onClick={() => {
-                        setType(t);
-                        setLimit(PAGE);
-                      }}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-            {loading ? (
-              <ShopSkeleton />
-            ) : (
-              <ShopGrid items={visible}>
-                <p className="text-ink/55 mt-8 text-center text-sm">
-                  Hiển thị {visible.length} / {items.length} sản phẩm
-                </p>
-                {items.length > visible.length && (
-                  <div className="mt-3 text-center">
-                    <Button
-                      variant="outlined"
-                      size="large"
-                      onClick={() => setLimit((n) => n + PAGE)}
-                    >
-                      Xem thêm sản phẩm
-                    </Button>
-                  </div>
+            <ProductFilters
+              items={own}
+              filters={filters}
+              total={items.length}
+              showBrands={false}
+              showColors={piggy}
+              showGroups={false}
+              searchPlaceholder={`Tìm trong ${title}...`}
+              onChange={onChange}
+              onReset={onReset}
+            >
+              <p className="text-ink/60 mb-4 text-sm" aria-live="polite">
+                {loading ? (
+                  'Đang tải sản phẩm…'
+                ) : (
+                  <>
+                    Hiển thị <b>{visible.length}</b> / {items.length} sản phẩm
+                  </>
                 )}
-              </ShopGrid>
-            )}
+              </p>
+              {loading ? (
+                <ShopSkeleton />
+              ) : (
+                <ShopGrid
+                  items={visible}
+                  cols="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 xl:grid-cols-3"
+                >
+                  {items.length > visible.length && (
+                    <div className="mt-10 text-center">
+                      <Button
+                        variant="outlined"
+                        size="large"
+                        onClick={() => setShown({ key: filterKey, n: limit + PAGE })}
+                      >
+                        Xem thêm ({items.length - visible.length} sản phẩm)
+                      </Button>
+                    </div>
+                  )}
+                </ShopGrid>
+              )}
+            </ProductFilters>
           </>
         )}
 

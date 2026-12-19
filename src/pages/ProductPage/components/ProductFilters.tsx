@@ -32,6 +32,8 @@ interface Props {
   total: number;
   showBrands: boolean;
   showColors?: boolean;
+  showGroups?: boolean;
+  searchPlaceholder?: string;
   onChange: (next: Partial<FilterState>) => void;
   onReset: () => void;
   children?: React.ReactNode;
@@ -51,6 +53,8 @@ export default function ProductFilters({
   total,
   showBrands,
   showColors,
+  showGroups = true,
+  searchPlaceholder = 'Tìm: tên, hãng, màu, base…',
   onChange,
   onReset,
   children,
@@ -99,7 +103,7 @@ export default function ProductFilters({
       <div className="min-w-0">
         {/* Thanh công cụ */}
         <div className="mb-4 space-y-3">
-          {edGroups.length > 1 && (
+          {showGroups && edGroups.length > 1 && (
             <Tabs
               value={filters.group}
               onChange={(_, v: string) =>
@@ -119,7 +123,7 @@ export default function ProductFilters({
           <div className="flex flex-wrap items-center gap-2">
             <TextField
               size="small"
-              placeholder="Tìm: tên, hãng, màu, base…"
+              placeholder={searchPlaceholder}
               value={filters.q}
               onChange={(e) => onChange({ q: e.target.value })}
               sx={{ flexGrow: 1, flexBasis: 220, minWidth: 0 }}
